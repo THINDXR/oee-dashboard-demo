@@ -151,7 +151,7 @@ td button{min-height:36px;padding:4px 14px;font-size:14px}
 .stopnow{color:var(--rej);font-weight:700;font-size:18px;margin:8px 0 0}.stopnow b{font-variant-numeric:tabular-nums}
 .clock{font-variant-numeric:tabular-nums}
 .pdfb{background:var(--ai);color:#fff;border-color:var(--ai)}
-#rep{position:fixed;left:-10000px;top:0;width:794px;background:#fff;color:#222428;padding:40px 44px;font:13px/1.5 'Zen Kaku Gothic New','Noto Sans Thai',sans-serif}
+#rep{position:fixed;left:-10000px;top:0;width:794px;background:#fff;color:#222428;padding:30px 44px;font:13px/1.5 'Zen Kaku Gothic New','Noto Sans Thai',sans-serif}
 #rep h1{font-size:22px;color:#1d2f4f;margin:0}#rep h2{font-size:15px;color:#1d2f4f;margin:18px 0 8px;padding-bottom:4px;border-bottom:2px solid #1d2f4f}
 #rep .rh{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
 #rep .sub{color:#667085;font-size:12px;margin:2px 0 0}
@@ -188,6 +188,40 @@ td button{min-height:36px;padding:4px 14px;font-size:14px}
 @media(prefers-reduced-motion:reduce){.big button{transition:none}}
 [hidden]{display:none!important}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--slate)}.stack td:empty{display:none}.runbar b{font-size:20px}.kpi.main{grid-column:1/-1}}
+
+.sec-h{display:flex;align-items:center;gap:12px;margin:30px 0 14px;font-size:14px;font-weight:700;color:var(--ai);letter-spacing:.02em}
+.sec-h::after{content:"";flex:1;height:1px;background:var(--line)}
+.fbot{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;width:100%;padding-top:12px;border-top:1px solid var(--line)}
+.status{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13px;color:var(--slate)}.status b{color:var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-weight:700;font-size:13px;background:#e7f6ee;color:#13784a;line-height:1.5}
+.pill::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:currentColor}
+.pill.warn{background:#fdf1dc;color:#9a5b00}.pill.bad{background:#fde6e4;color:#b42318}.pill.grey{background:#eef1f5;color:#475467}
+.gauge .tg{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 8px;align-items:center;margin-top:6px;font-size:13px;color:var(--slate)}
+.trace{margin:0;padding:4px 18px}.trace[open]{padding-bottom:18px}.trace summary{font-size:15px}
+.tt td.n,.tt th.n{font-variant-numeric:tabular-nums;white-space:nowrap}.tt tr.tot td{font-weight:700;background:var(--tint)}
+.tl{margin:12px 0 0;padding-left:20px;font-size:14px}.tl li{margin:4px 0}
+.evh{margin:18px 0 6px;font-size:14px;color:var(--ai)}
+.nowbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px;font-size:14px}.nb-t{font-weight:700;color:var(--ai);margin-right:4px}.nowbar a{margin-left:auto;color:var(--bar);font-weight:700;min-height:44px;display:flex;align-items:center}
+.nowbar .nb-w{color:var(--slate)}
+.actr{border:1px solid var(--line);border-left:4px solid var(--good);border-radius:12px;padding:12px 14px;margin-top:10px}
+.actr.warn{border-left-color:var(--down)}.actr.bad{border-left-color:var(--rej)}
+.acth{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;align-items:center}.acth>b{font-size:17px;color:var(--ai)}
+.actr ul{margin:8px 0;padding-left:18px;font-size:14px}.actr li{margin:2px 0}
+.actr button,#allLines{min-height:40px;font-size:14px;padding:4px 14px}
+.subr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;width:100%;text-align:left;border:1px solid transparent;border-radius:10px;background:none;padding:8px 10px;min-height:44px;font-weight:500;font-size:14px}
+.subr .tr{grid-column:1/-1;height:8px;border-radius:99px;background:#eef1f5;overflow:hidden}.subr .tr i{display:block;height:100%;border-radius:99px}
+.subr .sv{font-size:13px;color:var(--slate);white-space:nowrap}
+.subr:hover{background:var(--tint)}.subr.on{background:var(--tint);border-color:#cfd8e6}
+.an-f{display:flex;justify-content:space-between;gap:4px 8px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--slate)}
+.stale .an-h{background:#98a2b3;color:#fff}.stale .big-o{color:var(--slate)!important}.stale .apq i,.stale .pb i{background:#c4cad3!important}
+.stalenow{margin:0 0 12px;padding:8px 12px;border-radius:10px;background:#eef1f5;color:#344054;font-size:14px;font-weight:700}
+.conf{margin-top:14px;padding:14px 16px;border-radius:12px;background:#fff8eb;border:1px solid #f5d9a8}.conf h4{margin:0 0 6px;color:var(--ai)}.conf ul{margin:0 0 8px;padding-left:18px}.conf p{margin:4px 0}
+#undo.arm{background:#fde6e4;border-color:var(--rej);color:#b42318}
+.big button em{font-style:normal;font-size:12px;font-weight:700;color:var(--good)}
+.empin{width:100%;font-size:22px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;min-height:56px}
+#pick .step .msg{margin:4px 0 0}
+button{touch-action:manipulation}
+@media(pointer:coarse){.num button{min-width:64px;min-height:60px}.seg button{min-height:56px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -207,9 +241,6 @@ td button{min-height:36px;padding:4px 14px;font-size:14px}
 <main>
 <!-- ===== SUPERVISOR ===== -->
 <section id="v-dash" class="band"><div class="wrap">
-  <h2 id="finding">กำลังคำนวณ…</h2>
-  <p class="note" id="finding2"></p>
-
   <div class="filters panel">
     <div class="row"><span class="lbl">ช่วงวันที่</span>
       <span id="presets" class="row"></span>
@@ -217,11 +248,58 @@ td button{min-height:36px;padding:4px 14px;font-size:14px}
     </div>
     <div class="row"><span class="lbl">ไลน์</span><span id="f-lines" class="row"></span></div>
     <div class="row"><span class="lbl">กะ</span><span id="f-shifts" class="row"></span></div>
-    <div class="row" style="margin-left:auto"><button id="pdf2" class="pdfb">Export PDF</button></div>
+    <div class="fbot"><div class="status" id="dstat" role="status"></div><button id="pdf2" class="pdfb">Export PDF</button></div>
   </div>
 
+  <div class="sec-h">สรุป</div>
+  <h2 id="finding">กำลังคำนวณ…</h2>
+  <p class="note" id="finding2"></p>
   <div class="gauges" id="gauges"></div>
-  <div class="duo">
+  <details class="trace panel" id="trace"><summary>ที่มาของตัวเลข: OEE คำนวณอย่างไร ข้อมูลแต่ละค่ามาจากไหน</summary><div id="traceB"></div></details>
+
+  <div class="sec-h">ต้องดำเนินการ</div>
+  <div class="nowbar" id="nowbar"></div>
+  <div class="grid2">
+    <div class="card"><div class="row" style="justify-content:space-between"><h3>ไลน์ที่ต้องดูแล</h3><button id="allLines" hidden>แสดงทุกไลน์</button></div><p class="note">เรียงจาก OEE ต่ำสุด · ฉุดมากสุด = ตัวที่ห่างจากเป้ามากที่สุด</p><div id="act"></div></div>
+    <div class="card"><h3>สาเหตุเครื่องหยุดหลัก</h3><p class="note">แยกถึงสาเหตุย่อย ไม่รวม PM ตามแผน · กดแถวเพื่อดูว่าเกิดเมื่อไร ใครบันทึก</p><div id="topSub"></div><div id="subEv"></div></div>
+  </div>
+
+  <div class="sec-h" id="detailH">รายละเอียดวิเคราะห์</div>
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <h3>แนวโน้ม OEE</h3>
+      <span class="row" id="gran"><button data-g="day" class="on">รายวัน</button><button data-g="week">รายสัปดาห์</button></span>
+    </div>
+    <p class="note">เส้นประ = world class 85% · จุดแดง = 3 จุดที่ต่ำสุด</p>
+    <svg id="trend" height="260" role="img" aria-label="กราฟแนวโน้ม OEE"></svg>
+  </div>
+
+  <div class="grid2 sp">
+    <div class="card"><h3>Pareto สาเหตุของเสีย (ชิ้น)</h3><p class="note">แท่ง = จำนวนชิ้น (แกนซ้าย) · เส้น = % สะสม (แกนขวา) · เส้นประ = 80%</p><svg id="parDef" height="260" role="img" aria-label="Pareto ของเสีย"></svg></div>
+    <div class="card"><h3>Pareto สาเหตุเครื่องหยุด (นาที)</h3><p class="note">ไม่รวม PM ตามแผน · แท่ง = นาที (แกนซ้าย) · เส้น = % สะสม (แกนขวา) · เส้นประ = 80%</p><svg id="parDown" height="260" role="img" aria-label="Pareto เครื่องหยุด"></svg></div>
+  </div>
+  <div class="card sp">
+    <h3>5 รอบการผลิตที่ OEE ต่ำสุด</h3>
+    <p class="note">1 รอบ = 1 ไลน์ × 1 วัน × 1 กะ</p>
+    <table class="stack"><thead><tr><th>วันที่</th><th>ไลน์ / กะ</th><th>รุ่น</th><th class="n">OEE</th><th class="n">ผลิต / เป้า</th><th>สาเหตุหลัก</th><th></th></tr></thead><tbody id="worst"></tbody></table>
+    <div id="editBox" class="edit" hidden></div>
+  </div>
+  <div class="card sp">
+    <h3>ประวัติการแก้ไข (Audit log)</h3>
+    <p class="note">ทุกการแก้ไขย้อนหลังถูกเก็บไว้ ลบไม่ได้ · ในระบบจริงใช้ Postgres trigger เขียนลงตาราง audit_log</p>
+    <div class="scroll"><table class="stack"><thead><tr><th>เวลา</th><th>ผู้แก้ไข</th><th>รอบการผลิต</th><th>ช่อง</th><th class="n">เดิม → ใหม่</th><th>เหตุผล</th><th>OEE รอบนั้น</th></tr></thead><tbody id="audit"></tbody></table></div>
+  </div>
+  <div class="card sp">
+    <h3>Control chart % ของเสีย (p-chart)</h3>
+    <p class="note" id="pNote"></p>
+    <svg id="pchart" height="250" role="img" aria-label="p-chart สัดส่วนของเสียรายวัน"></svg>
+  </div>
+
+  <div class="grid2 sp">
+    <div class="card"><h3>OEE แยกตามไลน์</h3><p class="note">สีแดง = ต่ำสุด</p><div class="bars" id="byLine"></div></div>
+    <div class="card"><h3>OEE แยกตามกะ</h3><p class="note">สีแดง = ต่ำสุด</p><div class="bars" id="byShift"></div></div>
+  </div>
+  <div class="duo sp">
     <div class="card"><h3>การผลิต</h3>
       <div class="stats">
         <div class="pb" id="pbGoal"></div><div class="k">ผลิตทั้งหมด <b id="sTotal"></b></div>
@@ -241,42 +319,6 @@ td button{min-height:36px;padding:4px 14px;font-size:14px}
       <svg id="stTime" height="230" role="img" aria-label="เวลาเดินเครื่องและหยุดแยกตามกะ"></svg>
     </div>
   </div>
-
-  <div class="card sp">
-    <div class="row" style="justify-content:space-between">
-      <h3>แนวโน้ม OEE</h3>
-      <span class="row" id="gran"><button data-g="day" class="on">รายวัน</button><button data-g="week">รายสัปดาห์</button></span>
-    </div>
-    <p class="note">เส้นประ = world class 85% · จุดแดง = 3 จุดที่ต่ำสุด</p>
-    <svg id="trend" height="260" role="img" aria-label="กราฟแนวโน้ม OEE"></svg>
-  </div>
-
-  <div class="card sp">
-    <h3>Control chart % ของเสีย (p-chart)</h3>
-    <p class="note" id="pNote"></p>
-    <svg id="pchart" height="250" role="img" aria-label="p-chart สัดส่วนของเสียรายวัน"></svg>
-  </div>
-
-  <div class="grid2 sp">
-    <div class="card"><h3>OEE แยกตามไลน์</h3><p class="note">สีแดง = ต่ำสุด</p><div class="bars" id="byLine"></div></div>
-    <div class="card"><h3>OEE แยกตามกะ</h3><p class="note">สีแดง = ต่ำสุด</p><div class="bars" id="byShift"></div></div>
-    <div class="card"><h3>Pareto สาเหตุของเสีย (ชิ้น)</h3><p class="note">แท่ง = จำนวนชิ้น (แกนซ้าย) · เส้น = % สะสม (แกนขวา) · เส้นประ = 80%</p><svg id="parDef" height="260" role="img" aria-label="Pareto ของเสีย"></svg></div>
-    <div class="card"><h3>Pareto สาเหตุเครื่องหยุด (นาที)</h3><p class="note">แท่ง = นาที (แกนซ้าย) · เส้น = % สะสม (แกนขวา) · เส้นประ = 80%</p><svg id="parDown" height="260" role="img" aria-label="Pareto เครื่องหยุด"></svg></div>
-  </div>
-
-  <div class="card sp">
-    <h3>5 รอบการผลิตที่ OEE ต่ำสุด</h3>
-    <p class="note">1 รอบ = 1 ไลน์ × 1 วัน × 1 กะ</p>
-    <table class="stack"><thead><tr><th>วันที่</th><th>ไลน์ / กะ</th><th>รุ่น</th><th class="n">OEE</th><th class="n">ผลิต / เป้า</th><th>สาเหตุหลัก</th><th></th></tr></thead><tbody id="worst"></tbody></table>
-    <div id="editBox" class="edit" hidden></div>
-  </div>
-
-  <div class="card sp">
-    <h3>ประวัติการแก้ไข (Audit log)</h3>
-    <p class="note">ทุกการแก้ไขย้อนหลังถูกเก็บไว้ ลบไม่ได้ · ในระบบจริงใช้ Postgres trigger เขียนลงตาราง audit_log</p>
-    <div class="scroll"><table class="stack"><thead><tr><th>เวลา</th><th>ผู้แก้ไข</th><th>รอบการผลิต</th><th>ช่อง</th><th class="n">เดิม → ใหม่</th><th>เหตุผล</th><th>OEE รอบนั้น</th></tr></thead><tbody id="audit"></tbody></table></div>
-  </div>
-
   <div class="card sp">
     <h3>Export</h3>
     <p class="note"><b>PDF</b> = รายงานสรุป 1–2 หน้า A4 ตามตัวกรอง สำหรับประชุมเช้า · <b>CSV</b> = ข้อมูลดิบไปวิเคราะห์ต่อ</p>
@@ -287,9 +329,10 @@ td button{min-height:36px;padding:4px 14px;font-size:14px}
 
   <details>
     <summary>สูตรที่ใช้ และวิธีสร้างข้อมูลจำลอง</summary>
-    <p>Planned Time = 480 นาที − พัก 30 นาที = 450 นาที/กะ · Run Time = Planned − Downtime · Availability = Run / Planned · Performance = (Ideal cycle × ยอดผลิต) / Run (สูงสุด 100%) · Quality = ของดี / ยอดผลิต · OEE = A × P × Q</p>
+    <p>Planned Time = 480 นาที − พัก 30 นาที − PM ตามแผน (ถ้ามี) · Downtime = เวลาหยุดที่ไม่ได้วางแผน รวมการเปลี่ยนรุ่น · Run Time = Planned − Downtime · Availability = Run / Planned · Performance = (Ideal cycle × ยอดผลิต) / Run (สูงสุด 100%) · Quality = ของดี / ยอดผลิต · OEE = A × P × Q</p>
     <p>เวลารวมหลายรอบ ระบบรวมตัวตั้งและตัวหารก่อนแล้วค่อยหาร ไม่เอา OEE รายวันมาเฉลี่ย</p>
-    <p>ข้อมูล: 3 ไลน์ × 3 กะ × 60 วันย้อนหลัง (540 รอบ) สุ่มแบบกำหนด seed ให้ได้ผลเดิมทุกครั้ง กะดึกช้ากว่าเล็กน้อย ไลน์ 2 มีปัญหารั่วบ่อยกว่า และมี 5 วันที่เครื่องเสียหนักผิดปกติ รุ่นสินค้าเป็นชื่อสมมติ</p>
+    <p>เป้าหมาย OEE 85% · A 90% · P 95% · Q 99.9% เป็นค่า world class ที่นิยมอ้างอิง โรงงานจริงควรตั้งเป้าของตัวเอง</p>
+    <p>ข้อมูล: 3 ไลน์ × 3 กะ × 60 วันย้อนหลัง สุ่มแบบกำหนด seed ให้ได้ผลเดิมทุกครั้ง กะดึกช้ากว่าเล็กน้อย ไลน์ 2 มีปัญหารั่วบ่อยกว่า มี 5 วันที่เครื่องเสียหนักผิดปกติ และราว 8% ของกะมี PM ตามแผน รุ่นสินค้า รหัสพนักงาน และสาเหตุย่อยเป็นชื่อสมมติ</p>
   </details>
 </div></section>
 
@@ -302,7 +345,8 @@ td button{min-height:36px;padding:4px 14px;font-size:14px}
     <div class="an-time"><div class="clock" id="anClock"></div><div class="an-el"><span id="anElapsed"></span><span class="tr"><i id="anProg"></i></span></div></div>
   </div>
   <div class="andon" id="andon"></div>
-  <p class="note" style="margin-top:16px"><b style="color:var(--good)">ปกติ</b> OEE ≥ 85% และทันเป้า · <b style="color:#b7791f">เฝ้าระวัง</b> OEE 60–85% หรือผลิตได้ 80–95% ของเป้า · <b style="color:var(--rej)">ต้องดูแล</b> OEE ต่ำกว่า 60% หรือต่ำกว่า 80% ของเป้า · ระบบจริงใช้ Supabase Realtime</p>
+  <div class="row" style="margin-top:14px"><button id="simOff">จำลอง: ไลน์ 3 ขาดการเชื่อมต่อ 16 นาที</button><span class="note" style="margin:0">ใช้ทดสอบว่าหน้าจอเตือนเมื่อไม่มีข้อมูลใหม่เกิน 15 นาที</span></div>
+  <p class="note" style="margin-top:16px"><b style="color:var(--good)">ปกติ</b> OEE ≥ 85% และทันเป้า · <b style="color:#b7791f">เฝ้าระวัง</b> OEE 60–85% หรือผลิตได้ 80–95% ของเป้า · <b style="color:var(--rej)">ต้องดูแล</b> OEE ต่ำกว่า 60% หรือต่ำกว่า 80% ของเป้า · <b style="color:#475467">ข้อมูลไม่อัปเดต</b> ไม่มีข้อมูลใหม่เกิน 15 นาที · ระบบจริงใช้ Supabase Realtime</p>
 </div></section>
 
 <!-- ===== OPERATOR ===== -->
@@ -311,9 +355,11 @@ td button{min-height:36px;padding:4px 14px;font-size:14px}
   <p class="opdate"><span id="opDate"></span><span>ข้อมูลส่งไปหน้า Andon และ Dashboard ทันที</span></p>
 
   <div id="pick" class="pane">
-    <div class="step"><h3><b>1</b>ไลน์ผลิต</h3><div class="big" id="pLine"></div></div>
-    <div class="step"><h3><b>2</b>กะ</h3><div class="big" id="pShift"></div></div>
-    <div class="step"><h3><b>3</b>รุ่นสินค้า</h3><div class="big two" id="pModel"></div></div>
+    <div class="step"><h3><b>1</b>รหัสพนักงาน</h3><input id="emp" class="empin" autocomplete="off" autocapitalize="characters" placeholder="เช่น EMP-1042" aria-label="รหัสพนักงาน"><p class="msg" id="empMsg" role="status"></p></div>
+    <div class="step"><h3><b>2</b>ไลน์ผลิต</h3><div class="big" id="pLine"></div></div>
+    <div class="step"><h3><b>3</b>กะ</h3><div class="big" id="pShift"></div></div>
+    <div class="step"><h3><b>4</b>รุ่นสินค้า</h3><div class="big two" id="pModel"></div></div>
+    <p class="note" id="autoNote" style="margin:0"></p>
     <button class="save" id="start" disabled>เริ่มบันทึก</button>
   </div>
 
@@ -342,6 +388,8 @@ td button{min-height:36px;padding:4px 14px;font-size:14px}
     <div class="pane" id="p-down" hidden>
       <h3>สาเหตุเครื่องหยุด</h3>
       <div class="big two" id="downR"></div>
+      <h3 style="margin-top:16px">สาเหตุย่อย</h3><p class="note">ใช้จัดลำดับว่าต้องแก้อะไรก่อน</p>
+      <div class="big two" id="downS"></div>
       <div class="sw"><div class="sw-t" id="swTime">00:00:00</div><button class="sw-b" id="swBtn">เครื่องหยุด · เริ่มจับเวลา</button><p class="note" style="margin:8px 0 0">กดตอนเครื่องหยุด แล้วกดอีกครั้งตอนเครื่องกลับมาเดิน ระบบจะบันทึกให้เอง · ถ้าลืมกด กรอกเวลาเองด้านล่างได้</p></div>
       <div class="times" style="margin-top:14px">
         <label>เวลาเริ่ม<input type="time" id="dStart"></label>
@@ -364,6 +412,7 @@ td button{min-height:36px;padding:4px 14px;font-size:14px}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pct=x=>(x*100).toFixed(1)+'%';
+const f2=x=>(x*100).toFixed(2)+'%',f4=x=>x.toFixed(4),n1=x=>x.toLocaleString('th-TH',{maximumFractionDigits:1});
 const fmt=n=>Math.round(n).toLocaleString('th-TH');
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
@@ -371,8 +420,8 @@ const parseYmd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d
 const thDate=s=>parseYmd(s).toLocaleDateString('th-TH',{day:'numeric',month:'short'});
 const hm=m=>`${String(Math.floor(m/60)%24).padStart(2,'0')}:${String(Math.round(m%60)).padStart(2,'0')}`;
 function mulberry32(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-const R=mulberry32(20261212);
-const pickW=(ws)=>{let r=R()*ws.reduce((a,b)=>a+b,0);for(let i=0;i<ws.length;i++){r-=ws[i];if(r<=0)return i}return ws.length-1};
+const R=mulberry32(20261212),R2=mulberry32(4242);
+const pickW=(ws,rng=R)=>{let r=rng()*ws.reduce((a,b)=>a+b,0);for(let i=0;i<ws.length;i++){r-=ws[i];if(r<=0)return i}return ws.length-1};
 
 /* ---------- master data ---------- */
 const LINES=[{id:'L1',name:'ไลน์ 1'},{id:'L2',name:'ไลน์ 2'},{id:'L3',name:'ไลน์ 3'}];
@@ -381,9 +430,16 @@ const MODELS=[{id:'INV-09',name:'9,000 BTU',ct:52},{id:'INV-12',name:'12,000 BTU
 const DEF=['รอยขีดข่วน','รั่ว','ประกอบผิด','อื่น ๆ'];
 const DOWN=['เครื่องเสีย','รอวัตถุดิบ','เปลี่ยนรุ่น','อื่น ๆ'];
 const PLANNED=450;
+const SUB={'เครื่องเสีย':['สกรูไดรเวอร์ไฟฟ้า','เครื่องเติมน้ำยา','สายพานลำเลียง','เครื่องทดสอบรั่ว'],'รอวัตถุดิบ':['คอมเพรสเซอร์','แผงคอยล์','แผงวงจร','กล่องบรรจุ'],'เปลี่ยนรุ่น':['เปลี่ยนจิ๊ก','ตั้งค่าเครื่อง','ตรวจชิ้นแรก'],'อื่น ๆ':['รอ QC ตรวจ','ไฟฟ้าขัดข้อง','ประชุม/อบรม','อื่น ๆ']};
+const SUBW={'เครื่องเสีย':[.25,.3,.2,.25],'รอวัตถุดิบ':[.45,.25,.15,.15],'เปลี่ยนรุ่น':[.5,.3,.2],'อื่น ๆ':[.4,.2,.2,.2]};
+const DCOL={'เครื่องเสีย':'var(--rej)','รอวัตถุดิบ':'var(--down)','เปลี่ยนรุ่น':'var(--bar)','อื่น ๆ':'#98a2b3'};
+const STAFF=['EMP-1012','EMP-1027','EMP-1033','EMP-1041','EMP-1056','EMP-1068','EMP-1074','EMP-1089','EMP-1095'];
+const TGT={O:.85,A:.90,P:.95,Q:.999},WARN={O:.6,A:.8,P:.85,Q:.97};
+const STALE=15,SRC='พนักงานบันทึกผ่านแท็บเล็ต';
 const ct=id=>MODELS.find(m=>m.id===id).ct;
 const lname=id=>LINES.find(l=>l.id===id).name;
 const sh=id=>SHIFTS.find(s=>s.id===id);
+const crew=(line,shift)=>STAFF[LINES.findIndex(l=>l.id===line)*3+'ABC'.indexOf(shift)];
 const targetOf=m=>Math.floor(PLANNED*60/ct(m)*0.85);
 
 /* ---------- simulated data (seeded) ---------- */
@@ -398,7 +454,7 @@ const runs=[];
     for(const s of ['C','A','B'])for(const L of LINES){
       const S=sh(s),badHere=isBad&&bad.get(di)===L.id,upto=i===0?nowMin:S.end;
       if(upto<=S.start)continue;
-      const pl=upto>=S.end?PLANNED:Math.max(1,Math.round((upto-S.start)*PLANNED/480));
+      const pm=upto>=S.end&&R2()<.08?(R2()<.3?60:30):0,pl=upto>=S.end?PLANNED-pm:Math.max(1,Math.round((upto-S.start)*PLANNED/480));
       let model=last[L.id];const changed=!model||R()<0.22;
       if(changed)model=MODELS[Math.floor(R()*4)].id;
       const evs=[];
@@ -406,9 +462,9 @@ const runs=[];
       last[L.id]=model;
       const n=Math.floor(R()*(s==='C'?4.6:3.6));
       for(let k=0;k<n;k++)evs.push({r:DOWN[[0,1,3][pickW([.35,.45,.2])]],dur:8+Math.round(R()*32)});
-      if(badHere&&s!=='B')evs.push({r:'เครื่องเสีย',dur:70+Math.round(R()*90)});
-      let cur=S.start+10+Math.round(R()*30);const downs=[];
-      for(const e of evs){if(cur+e.dur>Math.min(S.end,upto)-5)break;downs.push({reason:e.r,start:cur,end:cur+e.dur});cur+=e.dur+10+Math.round(R()*50)}
+      if(badHere&&s!=='B')evs.push({r:'เครื่องเสีย',sub:R2()<.6?'สายพานลำเลียง':'เครื่องทดสอบรั่ว',dur:70+Math.round(R()*90)});
+      let cur=S.start+pm+10+Math.round(R()*30);const downs=[];
+      for(const e of evs){if(cur+e.dur>Math.min(S.end,upto)-5)break;downs.push({reason:e.r,sub:e.sub||SUB[e.r][pickW(SUBW[e.r],R2)],start:cur,end:cur+e.dur,by:crew(L.id,s)});cur+=e.dur+10+Math.round(R()*50)}
       const dm=downs.reduce((a,d)=>a+d.end-d.start,0);
       const run=Math.max(0,pl-dm);
       const perf=.80+R()*.11-(s==='C'?.04:0)-(badHere?.05:0);
@@ -416,7 +472,7 @@ const runs=[];
       const rate=.010+R()*.012+(L.id==='L2'?.012:0)+(badHere?.05+R()*.04:0);
       const nd=Math.round(total*rate),w=L.id==='L2'?[.22,.48,.2,.1]:[.42,.18,.3,.1];
       const defects=[0,0,0,0];for(let k=0;k<nd;k++)defects[pickW(w)]++;
-      runs.push({id:rid++,date,line:L.id,shift:s,model,planned:pl,target:Math.round(targetOf(model)*pl/PLANNED),total,defects,downs,perf,live:upto<S.end,sim:upto<S.end});
+      runs.push({id:rid++,date,line:L.id,shift:s,model,planned:pl,target:Math.round(targetOf(model)*pl/PLANNED),total,defects,downs,perf,pm,live:upto<S.end,sim:upto<S.end,updatedAt:upto<S.end?Date.now()-Math.round(R2()*50000):undefined});
     }
   }
 }
@@ -425,39 +481,44 @@ const runs=[];
 const downMin=r=>r.downs.reduce((a,d)=>a+d.end-d.start,0);
 const defSum=r=>r.defects.reduce((a,b)=>a+b,0);
 function agg(list){
-  let p=0,run=0,ideal=0,t=0,d=0,tg=0,dn=0;
-  for(const x of list){const dm=Math.min(x.planned,downMin(x));p+=x.planned;run+=x.planned-dm;dn+=dm;ideal+=x.total*ct(x.model)/60;t+=x.total;d+=Math.min(x.total,defSum(x));tg+=x.target}
+  let p=0,run=0,ideal=0,t=0,d=0,tg=0,dn=0,pm=0;
+  for(const x of list){const dm=Math.min(x.planned,downMin(x));p+=x.planned;run+=x.planned-dm;dn+=dm;ideal+=x.total*ct(x.model)/60;t+=x.total;d+=Math.min(x.total,defSum(x));tg+=x.target;pm+=x.pm||0}
   const A=p?run/p:0,P=run?Math.min(1,ideal/run):0,Q=t?(t-d)/t:0;
-  return{A,P,Q,O:A*P*Q,p,run,t,d,tg,dn,n:list.length};
+  return{A,P,Q,O:A*P*Q,p,run,ideal,t,d,tg,dn,pm,n:list.length};
 }
 
 /* ---------- live (Andon) ---------- */
 const nowMinF=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()+d.getSeconds()/60};
 const curShift=()=>{const m=nowMinF();return SHIFTS.find(x=>m>=x.start&&m<x.end)};
+const OFF=new Set();
+const isStale=r=>r.live&&!r.openStop&&Date.now()-(r.updatedAt||0)>STALE*60000;
+const ago=ms=>{const x=Math.max(0,Math.floor(ms/1000));return x<60?`${x} วินาทีที่แล้ว`:x<3600?`${Math.floor(x/60)} นาทีที่แล้ว`:`${Math.floor(x/3600)} ชม. ${Math.floor(x%3600/60)} นาทีที่แล้ว`};
 function tick(){
   const m=nowMinF(),CS=curShift();
   for(const L of LINES)if(!runs.some(x=>x.date===TODAY&&x.line===L.id&&x.shift===CS.id)){
     const prev=[...runs].reverse().find(x=>x.line===L.id);
-    runs.push({id:runs.length+1,date:TODAY,line:L.id,shift:CS.id,model:prev?prev.model:MODELS[0].id,planned:1,target:0,total:0,defects:[0,0,0,0],downs:[],perf:.80+R()*.11,live:true,sim:true,added:0});
+    runs.push({id:runs.length+1,date:TODAY,line:L.id,shift:CS.id,model:prev?prev.model:MODELS[0].id,planned:1,target:0,total:0,defects:[0,0,0,0],downs:[],perf:.80+R()*.11,pm:0,live:true,sim:true,added:0,updatedAt:Date.now()});
   }
   for(const r of runs){if(!r.live)continue;
     if(r.date!==TODAY){r.live=false;continue}
     const S=sh(r.shift),upto=Math.min(m,S.end),pl=Math.max(1,Math.round((upto-S.start)*PLANNED/480));
     if(upto>=S.end){r.planned=PLANNED;r.target=targetOf(r.model);r.live=false}else{r.planned=pl;r.target=Math.round(targetOf(r.model)*pl/PLANNED)}
-    if(r.sim&&!r.openStop){const nt=Math.floor(Math.max(0,r.planned-downMin(r))*60/ct(r.model)*r.perf)+(r.added||0);for(let k=r.total;k<nt;k++)if(R()<.02)r.defects[pickW([.4,.25,.25,.1])]++;if(nt>r.total)r.total=nt}
+    if(r.sim&&!r.openStop&&!OFF.has(r.line)){const nt=Math.floor(Math.max(0,r.planned-downMin(r))*60/ct(r.model)*r.perf)+(r.added||0);for(let k=r.total;k<nt;k++)if(R()<.02)r.defects[pickW([.4,.25,.25,.1])]++;if(nt>r.total){r.total=nt;r.updatedAt=Date.now()}}
   }
 }
 const zc=v=>v>=.85?'var(--good)':v>=.6?'var(--down)':'var(--rej)';
 function cardHTML(r,title){
   const a=agg([r]),pace=r.target?r.total/r.target:0,last=[...r.downs].sort((x,y)=>y.end-x.end)[0];
-  const st=r.openStop?['bad','หยุดอยู่']:!r.total?['','เริ่มกะ']:a.O<.6||pace<.8?['bad','ต้องดูแล']:a.O<.85||pace<.95?['warn','เฝ้าระวัง']:['good','ปกติ'];
+  const stale=isStale(r),st=r.openStop?['bad','หยุดอยู่']:stale?['stale','ข้อมูลไม่อัปเดต']:!r.total?['','เริ่มกะ']:a.O<.6||pace<.8?['bad','ต้องดูแล']:a.O<.85||pace<.95?['warn','เฝ้าระวัง']:['good','ปกติ'];
   const bar=(k,v)=>`<div><span>${k}</span><span class="tr"><i style="width:${(v*100).toFixed(0)}%;background:${zc(v)}"></i></span><b>${Math.round(v*100)}%</b></div>`;
   return `<div class="an ${st[0]}"><div class="an-h">${title}<span>${st[1]}</span></div><div class="an-b">
-    ${r.openStop?`<p class="stopnow" style="margin:0 0 12px">เครื่องหยุด · ${esc(DOWN[op.downR])} <b data-stop="${r.openStop}">${hms((Date.now()-r.openStop)/1000)}</b></p>`:''}
+    ${stale?`<p class="stalenow">ไม่มีข้อมูลใหม่ ${ago(Date.now()-r.updatedAt)} · ตรวจการเชื่อมต่อ หรือเครื่องอาจหยุดโดยไม่ได้บันทึก</p>`:''}
+    ${r.openStop?`<p class="stopnow" style="margin:0 0 12px">เครื่องหยุด · ${esc(DOWN[op.downR])}${op.downS?' › '+esc(op.downS):''} <b data-stop="${r.openStop}">${hms((Date.now()-r.openStop)/1000)}</b></p>`:''}
     <div class="an-top"><div><div class="big-o" style="color:${!r.total?'var(--slate)':a.O>=.85?'var(--good)':a.O>=.6?'#c27c0e':'var(--rej)'}">${r.total?pct(a.O):'–'}</div><p class="note">OEE · รุ่น ${r.model}</p></div>
     <div class="apq">${bar('A',a.A)}${bar('P',a.P)}${bar('Q',a.Q)}</div></div>
     <div class="pb"><span>ผลิต ${fmt(r.total)} / ${fmt(r.target)} ชิ้น (${Math.round(pace*100)}% ของเป้า${r.live?'ถึงตอนนี้':''})</span><div class="tr"><i style="width:${Math.min(100,pace*100).toFixed(1)}%"></i></div></div>
     <div class="an-k"><div>ของเสีย<b>${fmt(defSum(r))} ชิ้น</b></div><div>หยุดรวม<b>${fmt(downMin(r))} นาที</b></div><div>หยุดล่าสุด<b>${last?`${hm(last.start)}–${hm(last.end)}`:'–'}</b></div></div>
+    ${r.live?`<div class="an-f"><span>ที่มา: ${SRC}</span><span>อัปเดต <b data-upd="${r.updatedAt||Date.now()}">${ago(Date.now()-(r.updatedAt||Date.now()))}</b></span></div>`:''}
     </div></div>`;
 }
 function renderAndon(){
@@ -501,7 +562,8 @@ function showEdit(){
   b.innerHTML=`<h3>แก้ไข: ${thDate(r.date)} · ${lname(r.line)} / กะ${sh(r.shift).name} · ${r.model}</h3><p class="note">เฉพาะหัวหน้างานแก้ได้ · ต้องใส่เหตุผล · ทุกการเปลี่ยนแปลงลงประวัติ</p>
   <div class="eg"><label>ยอดผลิต<input id="e-total" inputmode="numeric" value="${r.total}"></label>${DEF.map((d,i)=>`<label>ของเสีย: ${d}<input id="e-d${i}" inputmode="numeric" value="${r.defects[i]}"></label>`).join('')}</div>
   <label>เหตุผลที่แก้ (บังคับ)<input id="e-why" placeholder="เช่น พนักงานกดยอดผลิตซ้ำ"></label>
-  <p class="msg" id="eMsg" role="status"></p><div class="row"><button id="eSave" class="on">บันทึกการแก้ไข</button><button id="eCancel">ยกเลิก</button></div>`;
+  ${r.downs.length?`<p class="note" style="margin:10px 0 0">เวลาหยุดที่บันทึกในรอบนี้: ${r.downs.map(d=>`${hm(d.start)}–${hm(d.end)} ${esc(d.reason)} › ${esc(d.sub||'-')} (${esc(d.by||'-')})`).join(' · ')}</p>`:''}
+  <p class="msg" id="eMsg" role="status"></p><div class="row" id="eBtns"><button id="eSave" class="on">ตรวจสอบก่อนบันทึก</button><button id="eCancel">ยกเลิก</button></div><div id="eConf" class="conf" hidden></div>`;
   $('#eCancel').onclick=()=>{b.hidden=true;editing=null};$('#eSave').onclick=saveEdit;$('#e-total').focus();
 }
 function saveEdit(){
@@ -512,15 +574,22 @@ function saveEdit(){
   const old=[r.total,...r.defects],fields=['ยอดผลิต',...DEF.map(d=>'ของเสีย: '+d)];
   const ch=fields.map((f,i)=>({f,o:old[i],n:nv[i]})).filter(c=>c.o!==c.n);
   if(!ch.length)return msg('#eMsg','ยังไม่มีค่าที่เปลี่ยน');
-  const before=agg([r]).O;r.total=nv[0];r.defects=nv.slice(1);r.sim=false;const after=agg([r]).O;
-  const at=new Date().toLocaleString('th-TH',{dateStyle:'short',timeStyle:'medium'});
-  ch.forEach(c=>audit.unshift({at,who:'หัวหน้างาน (demo)',run:`${thDate(r.date)} ${lname(r.line)}/${sh(r.shift).name}`,...c,why,oee:`${pct(before)} → ${pct(after)}`}));
-  $('#editBox').hidden=true;editing=null;render();
+  const before=agg([r]).O,after=agg([{...r,total:nv[0],defects:nv.slice(1)}]).O;
+  msg('#eMsg','');const lock=v=>$('#editBox').querySelectorAll('input').forEach(i=>i.disabled=v);lock(true);$('#eBtns').hidden=true;
+  const c=$('#eConf');c.hidden=false;
+  c.innerHTML=`<h4>ตรวจสอบก่อนยืนยัน</h4><ul>${ch.map(x=>`<li>${esc(x.f)}: ${fmt(x.o)} → <b>${fmt(x.n)}</b></li>`).join('')}</ul><p>OEE รอบนี้ ${pct(before)} → <b>${pct(after)}</b></p><p>เหตุผล: “${esc(why)}”</p><p class="note" style="margin:6px 0 10px">ยืนยันแล้วจะลงประวัติการแก้ไข ซึ่งแก้หรือลบภายหลังไม่ได้</p><div class="row"><button id="eOk" class="on">ยืนยันบันทึก</button><button id="eBack">กลับไปแก้</button></div>`;
+  $('#eBack').onclick=()=>{c.hidden=true;lock(false);$('#eBtns').hidden=false};
+  $('#eOk').onclick=()=>{
+    r.total=nv[0];r.defects=nv.slice(1);r.sim=false;
+    const at=new Date().toLocaleString('th-TH',{dateStyle:'short',timeStyle:'medium'});
+    ch.forEach(x=>audit.unshift({at,who:'หัวหน้างาน (demo)',run:`${thDate(r.date)} ${lname(r.line)}/${sh(r.shift).name}`,...x,why,oee:`${pct(before)} → ${pct(after)}`}));
+    $('#editBox').hidden=true;editing=null;render();};
+  $('#eOk').focus();
 }
 $('#worst').onclick=e=>{const id=e.target.dataset?.edit;if(!id)return;editing=runs.find(r=>r.id===+id);showEdit()};
 
 /* ---------- dashboard state ---------- */
-const st={from:ymd(addDays(today,-29)),to:TODAY,lines:new Set(LINES.map(l=>l.id)),shifts:new Set(SHIFTS.map(s=>s.id)),gran:'day',preset:30};
+const st={sub:null,from:ymd(addDays(today,-29)),to:TODAY,lines:new Set(LINES.map(l=>l.id)),shifts:new Set(SHIFTS.map(s=>s.id)),gran:'day',preset:30};
 const filtered=()=>runs.filter(r=>r.date>=st.from&&r.date<=st.to&&st.lines.has(r.line)&&st.shifts.has(r.shift));
 
 $('#presets').innerHTML=[7,30,60].map(n=>`<button data-n="${n}">${n} วัน</button>`).join('');
@@ -584,16 +653,19 @@ function bars(el,groups){
 }
 
 
-function gauge(name,v,sub){
-  const cx=100,cy=92,r=70,P=t=>{const a=(150+240*t)*Math.PI/180;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]};
+function kStat(k,v){const gap=((TGT[k]-v)*100).toFixed(1);return v>=TGT[k]?['','ถึงเป้า']:v>=WARN[k]?['warn',`ต่ำกว่าเป้า ${gap} จุด`]:['bad',`ต่ำกว่าเป้า ${gap} จุด`]}
+const tgtTxt=k=>`${n1(TGT[k]*100)}%`;
+function gauge(name,k,v,sub){
+  const cx=100,cy=92,r=70,tg=TGT[k],w=WARN[k];
   const arc=(t0,t1,rr)=>{const a0=(150+240*t0)*Math.PI/180,a1=(150+240*t1)*Math.PI/180;return`M${cx+rr*Math.cos(a0)} ${cy+rr*Math.sin(a0)}A${rr} ${rr} 0 ${(t1-t0)*240>180?1:0} 1 ${cx+rr*Math.cos(a1)} ${cy+rr*Math.sin(a1)}`};
-  const col=v>=.85?'var(--good)':v>=.6?'var(--down)':'var(--rej)';const t=Math.max(.001,Math.min(1,v));
-  return `<div class="gauge"><h4>${name}</h4><svg viewBox="0 0 200 150" role="img" aria-label="${name} ${pct(v)}">
-  <path d="${arc(0,.6,84)}" stroke="var(--rej)" stroke-width="4" fill="none"/><path d="${arc(.6,.85,84)}" stroke="var(--down)" stroke-width="4" fill="none"/><path d="${arc(.85,1,84)}" stroke="var(--good)" stroke-width="4" fill="none"/>
+  const s=kStat(k,v),col=s[0]==='bad'?'var(--rej)':s[0]==='warn'?'var(--down)':'var(--good)',t=Math.max(.001,Math.min(1,v));
+  return `<div class="gauge"><h4>${name}</h4><svg viewBox="0 0 200 150" role="img" aria-label="${name} ${pct(v)} เป้า ${tgtTxt(k)}">
+  <path d="${arc(0,w,84)}" stroke="var(--rej)" stroke-width="4" fill="none"/><path d="${arc(w,tg,84)}" stroke="var(--down)" stroke-width="4" fill="none"/><path d="${arc(tg,Math.max(tg+.004,1),84)}" stroke="var(--good)" stroke-width="4" fill="none"/>
   <path d="${arc(0,1,r)}" stroke="#f1f4f7" stroke-width="18" fill="none" stroke-linecap="round"/>
   <path d="${arc(0,t,r)}" stroke="${col}" stroke-width="18" fill="none" stroke-linecap="round"/>
   <text x="100" y="98" text-anchor="middle" class="gv">${(v*100).toFixed(1)}</text><text x="100" y="118" text-anchor="middle" class="gu">%</text>
-  <text x="58" y="146" text-anchor="middle" class="gu">0</text><text x="142" y="146" text-anchor="middle" class="gu">100</text></svg><p>${sub}</p></div>`;
+  <text x="58" y="146" text-anchor="middle" class="gu">0</text><text x="142" y="146" text-anchor="middle" class="gu">100</text></svg><p>${sub}</p>
+  <div class="tg"><span class="pill ${s[0]}">${s[1]}</span><span>เป้า ${tgtTxt(k)}</span></div></div>`;
 }
 function pbar(id,frac,label){$(id).innerHTML=`<span>${label}</span><div class="tr"><i style="width:${Math.max(0,Math.min(100,frac*100)).toFixed(1)}%"></i></div>`}
 function drawStack(svg,cats,series,unit){
@@ -619,11 +691,12 @@ function render(){
   else{
     const loss=[['Availability',a.A],['Performance',a.P],['Quality',a.Q]].sort((x,y)=>x[1]-y[1])[0];
     const topDown=Object.entries(downTot).sort((x,y)=>y[1]-x[1])[0];
-    $('#finding').textContent=`OEE ${days} วันล่าสุด ${pct(a.O)} ต่ำกว่า world class 85% อยู่ ${((.85-a.O)*100).toFixed(1)} จุด`;
+    $('#finding').textContent=`OEE ${days} วันล่าสุด ${pct(a.O)} ต่ำกว่าเป้า 85% (world class) อยู่ ${((.85-a.O)*100).toFixed(1)} จุด`;
     if(a.O>=.85)$('#finding').textContent=`OEE ${days} วันล่าสุด ${pct(a.O)} ถึงระดับ world class 85%`;
     $('#finding2').textContent=`ตัวที่ฉุดมากที่สุดคือ ${loss[0]} (${pct(loss[1])})`+(topDown?` · สาเหตุเครื่องหยุดอันดับ 1 คือ "${topDown[0]}" รวม ${fmt(topDown[1])} นาที`:'');
   }
-  $('#gauges').innerHTML=gauge('OEE',a.O,`${fmt(a.n)} รอบการผลิต`)+gauge('Availability',a.A,'เวลาเดินเครื่อง ÷ เวลาตามแผน')+gauge('Performance',a.P,'ความเร็วเทียบ ideal cycle')+gauge('Quality',a.Q,'ของดี ÷ ยอดผลิต');
+  $('#gauges').innerHTML=gauge('OEE','O',a.O,`A × P × Q · ${fmt(a.n)} รอบ`)+gauge('Availability','A',a.A,'เวลาเดินเครื่อง ÷ เวลาตามแผน')+gauge('Performance','P',a.P,'ความเร็วเทียบ ideal cycle')+gauge('Quality','Q',a.Q,'ของดี ÷ ยอดผลิต');
+  renderTrace(list,a);renderAction(list);renderLive();
   const stops=list.reduce((x,r)=>x+r.downs.length,0);
   pbar('#pbGoal',a.tg?a.t/a.tg:0,`เทียบเป้า ${a.tg?pct(a.t/a.tg):'–'}`);$('#sTotal').textContent=`${fmt(a.t)} / ${fmt(a.tg)}`;
   pbar('#pbRej',a.t?a.d/a.t:0,`ของเสีย ${a.t?pct(a.d/a.t):'–'}`);$('#sRej').textContent=`${fmt(a.d)} ชิ้น`;
@@ -650,11 +723,83 @@ function render(){
   $('#csvNote').textContent=`${fmt(list.length)} แถว (1 แถว = 1 รอบการผลิต) ตามตัวกรองด้านบน เปิดใน Excel/Tableau ได้ ภาษาไทยไม่เพี้ยน (UTF-8 BOM)`;
 }
 
+
+/* ---------- traceability ---------- */
+function renderTrace(list,a){
+  if(!list.length){$('#traceB').innerHTML='<p class="note">ไม่มีข้อมูล</p>';return}
+  const avgRun=list.reduce((x,r)=>x+agg([r]).O,0)/list.length,r1=x=>+(x*100).toFixed(1);
+  $('#traceB').innerHTML=`<p class="note" style="margin-top:8px">คำนวณจาก ${fmt(a.n)} รอบการผลิตตามตัวกรองด้านบน · หน้าจอปัดเป็นทศนิยม 1 ตำแหน่ง แต่ระบบคำนวณจากค่าเต็มเสมอ</p>
+  <div class="scroll"><table class="tt"><thead><tr><th>ตัวชี้วัด</th><th class="n">ตัวตั้ง</th><th class="n">ตัวหาร</th><th class="n">ผล</th></tr></thead><tbody>
+  <tr><td>A = Run time ÷ Planned time</td><td class="n">${fmt(a.run)} นาที</td><td class="n">${fmt(a.p)} นาที</td><td class="n">${f2(a.A)}</td></tr>
+  <tr><td>P = Ideal time ÷ Run time</td><td class="n">${n1(a.ideal)} นาที</td><td class="n">${fmt(a.run)} นาที</td><td class="n">${f2(a.P)}</td></tr>
+  <tr><td>Q = ของดี ÷ ยอดผลิต</td><td class="n">${fmt(a.t-a.d)} ชิ้น</td><td class="n">${fmt(a.t)} ชิ้น</td><td class="n">${f2(a.Q)}</td></tr>
+  <tr class="tot"><td>OEE = A × P × Q</td><td class="n" colspan="2">${f4(a.A)} × ${f4(a.P)} × ${f4(a.Q)}</td><td class="n">${f2(a.O)}</td></tr>
+  </tbody></table></div>
+  <ul class="tl">
+  <li>Planned time ${fmt(a.p)} นาที = เวลากะ 480 − พัก 30 นาที แล้วหัก <b>PM ตามแผน ${fmt(a.pm)} นาที</b> ออก เพราะเป็นการหยุดที่วางแผนไว้ ไม่นับเป็นความสูญเสีย · กะที่ยังไม่จบนับเฉพาะเวลาที่ผ่านไปแล้ว</li>
+  <li>Run time = Planned − เวลาหยุดที่ไม่ได้วางแผน ${fmt(a.dn)} นาที ซึ่งรวม<b>การเปลี่ยนรุ่น</b>ด้วย (นับเป็น Availability loss)</li>
+  <li>Ideal time = ยอดผลิต × ideal cycle time ของรุ่นนั้น (52–74 วินาที/ชิ้น) รวมทุกรอบ · P สูงสุด 100%</li>
+  <li>ถ้าเอาค่าที่ปัดแล้วมาคูณ ${r1(a.A)} × ${r1(a.P)} × ${r1(a.Q)} จะได้ ${(r1(a.A)*r1(a.P)*r1(a.Q)/1e4).toFixed(2)}% ต่างจากค่าจริง ${f2(a.O)} ได้เล็กน้อยเพราะการปัดเศษ</li>
+  <li>หลายรอบรวมกัน ระบบรวมตัวตั้งและตัวหารก่อนแล้วค่อยหาร ถ้าเอา OEE ของแต่ละรอบมาเฉลี่ยจะได้ ${f2(avgRun)} ซึ่งไม่ถูก เพราะให้น้ำหนักกะที่เพิ่งเริ่มเท่ากับกะเต็ม</li>
+  </ul>
+  <h4 class="evh">ที่มาของข้อมูลแต่ละค่า</h4>
+  <div class="scroll"><table class="stack"><thead><tr><th>ค่า</th><th>ในเดโมนี้</th><th>ถ้าใช้จริง (ข้อเสนอ ยังไม่ได้ทดสอบ)</th></tr></thead><tbody>
+  <tr><td>เวลาตามแผน</td><td>ตารางกะ + แผน PM ที่กำหนดในระบบ</td><td>ตารางกะและแผน PM จากฝ่ายซ่อมบำรุง</td></tr>
+  <tr><td>เวลาหยุด + สาเหตุ</td><td>พนักงานกดจับเวลาบนแท็บเล็ต แล้วเลือกสาเหตุย่อย</td><td>สัญญาณเดิน/หยุดจาก PLC แล้วให้พนักงานเลือกสาเหตุ</td></tr>
+  <tr><td>ยอดผลิต</td><td>พนักงานบันทึก (ส่วนใหญ่เป็นข้อมูลจำลอง)</td><td>ตัวนับชิ้นงานปลายไลน์ (PLC/เซนเซอร์)</td></tr>
+  <tr><td>ของเสีย</td><td>พนักงานบันทึกพร้อมสาเหตุ</td><td>จุดตรวจ QC หรือระบบผลิต</td></tr>
+  <tr><td>Ideal cycle time</td><td>ข้อมูลหลักของรุ่น (ค่าสมมติ)</td><td>ค่ามาตรฐานจากฝ่ายวิศวกรรม</td></tr>
+  </tbody></table></div>`;
+}
+/* ---------- action needed ---------- */
+function subStats(list){
+  const m=new Map();
+  for(const r of list)for(const d of r.downs){const k=`${d.reason} › ${d.sub||'-'}`;const o=m.get(k)||{k,reason:d.reason,sub:d.sub||'-',min:0,ev:[]};o.min+=d.end-d.start;o.ev.push({r,d});m.set(k,o)}
+  return[...m.values()].sort((x,y)=>y.min-x.min);
+}
+function renderAction(list){
+  $('#allLines').hidden=st.lines.size===LINES.length;
+  const rows=LINES.filter(l=>st.lines.has(l.id)).map(l=>{const L=list.filter(r=>r.line===l.id);return{l,L,g:agg(L)}}).filter(x=>x.g.n).sort((x,y)=>x.g.O-y.g.O);
+  $('#act').innerHTML=rows.map(({l,L,g})=>{
+    const s=kStat('O',g.O);
+    const gp=[['Availability','A'],['Performance','P'],['Quality','Q']].map(([n,k])=>({n,k,v:g[k],gap:TGT[k]-g[k]})).sort((x,y)=>y.gap-x.gap)[0];
+    const td=subStats(L)[0],dt=[0,0,0,0];for(const r of L)r.defects.forEach((v,i)=>dt[i]+=v);const mi=dt.indexOf(Math.max(...dt));
+    return `<div class="actr ${s[0]||'good'}"><div class="acth"><b>${l.name}</b><span class="pill ${s[0]}">OEE ${pct(g.O)} · ${s[1]}</span></div>
+    <ul><li>ฉุดมากสุด: <b>${gp.n} ${pct(gp.v)}</b> (เป้า ${tgtTxt(gp.k)})</li><li>หยุดนานสุด: <b>${td?esc(td.k):'–'}</b>${td?` ${fmt(td.min)} นาที / ${td.ev.length} ครั้ง`:''}</li><li>ของเสียหลัก: <b>${DEF[mi]}</b> ${fmt(dt[mi])} ชิ้น</li></ul>
+    ${st.lines.size>1?`<button data-drill="${l.id}">ดูรายละเอียด${l.name} →</button>`:''}</div>`}).join('')||'<p class="note">ไม่มีข้อมูล</p>';
+  const subs=subStats(list),top=subs.slice(0,5),tot=subs.reduce((x,o)=>x+o.min,0)||1,mx=top[0]?.min||1;
+  if(!top.some(o=>o.k===st.sub))st.sub=top[0]?.k;
+  $('#topSub').innerHTML=top.map(o=>`<button class="subr${o.k===st.sub?' on':''}" data-sub="${esc(o.k)}" aria-pressed="${o.k===st.sub}"><span>${esc(o.reason)} › <b>${esc(o.sub)}</b></span><span class="sv">${fmt(o.min)} นาที · ${o.ev.length} ครั้ง · ${Math.round(o.min/tot*100)}%</span><span class="tr"><i style="width:${(o.min/mx*100).toFixed(1)}%;background:${DCOL[o.reason]}"></i></span></button>`).join('')||'<p class="note">ไม่มีเวลาหยุดในช่วงนี้</p>';
+  const sel=top.find(o=>o.k===st.sub);
+  $('#subEv').innerHTML=sel?`<h4 class="evh">${esc(sel.k)} · ${sel.ev.length} ครั้ง · เฉลี่ย ${Math.round(sel.min/sel.ev.length)} นาที/ครั้ง</h4><div class="scroll"><table class="stack"><thead><tr><th>วันที่</th><th>ไลน์ / กะ</th><th>เวลา</th><th class="n">นาที</th><th>ผู้บันทึก</th></tr></thead><tbody>${[...sel.ev].sort((x,y)=>(y.d.end-y.d.start)-(x.d.end-x.d.start)).slice(0,6).map(({r,d})=>`<tr><td>${thDate(r.date)}</td><td>${lname(r.line)} / ${sh(r.shift).name}</td><td>${hm(d.start)}–${hm(d.end)}</td><td class="n">${d.end-d.start}</td><td>${esc(d.by||'–')}</td></tr>`).join('')}</tbody></table></div><p class="note" style="margin:6px 0 0">แสดง 6 ครั้งที่นานที่สุด</p>`:'';
+}
+function renderLive(){
+  const S=curShift(),cur=LINES.map(L=>({L,r:runs.find(x=>x.date===TODAY&&x.line===L.id&&x.shift===S.id)}));
+  const latest=Math.max(...runs.filter(r=>r.live&&r.updatedAt&&!OFF.has(r.line)).map(r=>r.updatedAt),0);
+  const stale=cur.filter(x=>x.r&&isStale(x.r)),online=navigator.onLine!==false;
+  const pill=!online?'<span class="pill bad">ออฟไลน์ · ข้อมูลอาจไม่ล่าสุด</span>':stale.length?`<span class="pill warn">${stale.map(x=>x.L.name).join(', ')} ไม่มีข้อมูลใหม่เกิน ${STALE} นาที</span>`:`<span class="pill">ทุกไลน์ส่งข้อมูลปกติ ${cur.filter(x=>x.r).length}/${LINES.length}</span>`;
+  $('#dstat').innerHTML=`<span>ข้อมูลล่าสุด <b>${latest?new Date(latest).toLocaleTimeString('th-TH'):'–'}</b></span>${pill}<span>ที่มา: ${SRC} (จำลอง)</span>`;
+  const bad=[],warn=[];
+  for(const{L,r}of cur){
+    if(!r){bad.push(`<span class="pill grey">${L.name} ยังไม่เริ่มกะ</span>`);continue}
+    if(r.openStop){bad.push(`<span class="pill bad">${L.name} เครื่องหยุดอยู่ <b data-stop="${r.openStop}">${hms((Date.now()-r.openStop)/1000)}</b></span>`);continue}
+    if(isStale(r)){bad.push(`<span class="pill grey">${L.name} ข้อมูลไม่อัปเดต ${ago(Date.now()-r.updatedAt)}</span>`);continue}
+    const g=agg([r]),pace=r.target?r.total/r.target:1;
+    if(r.total&&(g.O<.6||pace<.8))bad.push(`<span class="pill bad">${L.name} OEE ${pct(g.O)} · ผลิต ${Math.round(pace*100)}% ของเป้าถึงตอนนี้</span>`);
+    else if(r.total&&(g.O<.85||pace<.95))warn.push(L.name);
+  }
+  $('#nowbar').innerHTML=`<span class="nb-t">กะ${S.name}ตอนนี้</span>${bad.join('')}${warn.length?`<span class="nb-w">เฝ้าระวัง: ${warn.join(', ')}</span>`:''}${!bad.length&&!warn.length?'<span class="pill">ทุกไลน์ปกติ</span>':''}<a href="#andon">เปิด Andon →</a>`;
+}
+$('#act').onclick=e=>{const id=e.target.closest('[data-drill]')?.dataset.drill;if(!id)return;st.lines=new Set([id]);render();$('#detailH').scrollIntoView({behavior:'smooth',block:'start'})};
+$('#allLines').onclick=()=>{st.lines=new Set(LINES.map(l=>l.id));render()};
+$('#topSub').onclick=e=>{const b=e.target.closest('[data-sub]');if(!b)return;st.sub=b.dataset.sub;renderAction(filtered())};
+window.addEventListener('online',()=>{if(!$('#v-dash').hidden)renderLive()});window.addEventListener('offline',()=>{if(!$('#v-dash').hidden)renderLive()});
+
 /* ---------- CSV ---------- */
 function csv(){
-  const h=['date','line','shift','model','planned_min','downtime_min','run_min','total_qty','defect_qty','good_qty','target_qty','availability','performance','quality','oee',...DEF.map((d,i)=>'defect_'+['scratch','leak','misassembly','other'][i]+'_qty')];
+  const h=['date','line','shift','model','planned_min','planned_pm_min','downtime_min','stops','run_min','total_qty','defect_qty','good_qty','target_qty','availability','performance','quality','oee',...DEF.map((d,i)=>'defect_'+['scratch','leak','misassembly','other'][i]+'_qty')];
   const q=v=>/[",\n]/.test(String(v))?`"${String(v).replace(/"/g,'""')}"`:v;
-  const rows=filtered().map(r=>{const o=agg([r]);return[r.date,r.line,sh(r.shift).name,r.model,r.planned,downMin(r),o.run,r.total,defSum(r),r.total-Math.min(r.total,defSum(r)),r.target,o.A.toFixed(4),o.P.toFixed(4),o.Q.toFixed(4),o.O.toFixed(4),...r.defects].map(q).join(',')});
+  const rows=filtered().map(r=>{const o=agg([r]);return[r.date,r.line,sh(r.shift).name,r.model,r.planned,r.pm||0,downMin(r),r.downs.length,o.run,r.total,defSum(r),r.total-Math.min(r.total,defSum(r)),r.target,o.A.toFixed(4),o.P.toFixed(4),o.Q.toFixed(4),o.O.toFixed(4),...r.defects].map(q).join(',')});
   return '﻿'+[h.join(','),...rows].join('\n');
 }
 let dlApi=null;const standalone=window.top===window;
@@ -690,13 +835,14 @@ function buildReport(){
    <p class="sub">ช่วงวันที่ ${thFull(st.from)} – ${thFull(st.to)} (${days} วัน) · ไลน์: ${[...st.lines].map(lname).join(', ')} · กะ: ${shs.map(x=>x.name).join(', ')} · ${fmt(a.n)} รอบการผลิต</p></div>
    <div style="text-align:right"><span class="tag">ข้อมูลจำลอง</span><p class="sub">พิมพ์เมื่อ ${new Date().toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'})}</p></div></div>
   <div class="kp">${k.map(([n,v])=>`<div><span>${n}</span><b>${v}</b></div>`).join('')}</div>
+  <p class="sub" style="margin-top:6px">ที่มา: A = ${fmt(a.run)} / ${fmt(a.p)} นาที · P = ${n1(a.ideal)} / ${fmt(a.run)} นาที · Q = ${fmt(a.t-a.d)} / ${fmt(a.t)} ชิ้น · OEE = ${f4(a.A)} × ${f4(a.P)} × ${f4(a.Q)} = ${f2(a.O)} · เวลาตามแผนหัก PM ตามแผน ${fmt(a.pm)} นาทีแล้ว · เวลาหยุดรวมการเปลี่ยนรุ่น</p>
   <h2>สรุปสำหรับประชุม</h2><p style="margin:0">${esc($('#finding').textContent)} · ${esc($('#finding2').textContent)}${outs.length?` · % ของเสียหลุดเส้นควบคุม ${outs.length} วัน (${outs.map(x=>thDate(x.k)).join(', ')})`:''}</p>
   <div class="two"><div><h2>OEE แยกไลน์ × กะ</h2><table><thead><tr><th></th>${shs.map(x=>`<th class="n">กะ${x.name}</th>`).join('')}<th class="n">รวม</th></tr></thead><tbody>${rows}</tbody></table>
    <p class="sub">พื้นเขียว ≥ 85% · เหลือง 60–85% · แดง &lt; 60%</p></div>
    <div><h2>OEE รายวัน</h2><div class="cols"><div class="ref" style="bottom:${colH(.85)}%"></div>${dv.map(v=>`<i style="height:${colH(v)}%;background:${v>=.85?'#1fa35b':v>=.6?'#2f6fdb':'#e5483b'}"></i>`).join('')}</div>
    <div class="ax"><span>${dk[0]?thDate(dk[0]):''}</span><span>เส้นประ = 85%</span><span>${dk.length?thDate(dk[dk.length-1]):''}</span></div></div></div>
   <div class="two"><div><h2>สาเหตุของเสีย (Pareto)</h2>${hb(DEF.map((n,i)=>({name:n,v:defT[i]})),'ชิ้น','#e5483b')}</div>
-   <div><h2>สาเหตุเครื่องหยุด (Pareto)</h2>${hb(DOWN.map(n=>({name:n,v:downT[n]||0})),'นาที','#f5a623')}</div></div>
+   <div><h2>สาเหตุเครื่องหยุด (Pareto)</h2>${hb(DOWN.map(n=>({name:n,v:downT[n]||0})),'นาที','#f5a623')}<p class="sub">สาเหตุย่อยอันดับต้น: ${subStats(list).slice(0,3).map(o=>`${esc(o.k)} ${fmt(o.min)} นาที`).join(' · ')||'–'} (ไม่รวม PM ตามแผน)</p></div></div>
   <h2>5 รอบการผลิตที่ OEE ต่ำสุด</h2><table><thead><tr><th>วันที่</th><th>ไลน์ / กะ</th><th>รุ่น</th><th class="n">OEE</th><th class="n">A / P / Q</th><th class="n">ผลิต / เป้า</th></tr></thead><tbody>
    ${worst.map(({r,o})=>`<tr><td>${thDate(r.date)}</td><td>${lname(r.line)} / ${sh(r.shift).name}</td><td>${r.model}</td><td class="n" style="background:${zoneBg(o.O)}">${pct(o.O)}</td><td class="n">${Math.round(o.A*100)} / ${Math.round(o.P*100)} / ${Math.round(o.Q*100)}</td><td class="n">${fmt(r.total)} / ${fmt(r.target)}</td></tr>`).join('')}</tbody></table>
   ${audit.length?`<h2>การแก้ไขข้อมูลย้อนหลัง (Audit log)</h2><table><thead><tr><th>เวลา</th><th>รอบ</th><th>ช่อง</th><th class="n">เดิม → ใหม่</th><th>เหตุผล</th></tr></thead><tbody>${audit.slice(0,8).map(x=>`<tr><td>${x.at}</td><td>${x.run}</td><td>${esc(x.f)}</td><td class="n">${fmt(x.o)} → ${fmt(x.n)}</td><td>${esc(x.why)}</td></tr>`).join('')}</tbody></table>`:''}
@@ -732,27 +878,51 @@ $('#gran').onclick=e=>{const g=e.target.dataset.g;if(!g)return;st.gran=g;render(
 const ro=new ResizeObserver(()=>{if(!$("#v-dash").hidden)render()});ro.observe($('#trend'));
 
 /* ---------- operator ---------- */
-const op={line:null,shift:null,model:null,run:null,log:[],defR:0,downR:0,pane:'out'};
+const op={emp:null,line:null,shift:null,model:null,run:null,log:[],defR:0,downR:0,downS:null,pane:'out'};
+const store={get(k){try{return localStorage.getItem('oee-demo.'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('oee-demo.'+k,v)}catch(e){}}};
+function vEmp(s){s=String(s).trim().toUpperCase();if(!s)return'กรุณาใส่รหัสพนักงาน';if(!/^[A-Z]{2,4}-?\d{3,6}$/.test(s))return'รูปแบบรหัสไม่ถูกต้อง เช่น EMP-1042';return''}
 $('#opDate').textContent=today.toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 $('#pLine').innerHTML=LINES.map(l=>`<button data-v="${l.id}">${l.name}</button>`).join('');
 $('#pShift').innerHTML=SHIFTS.map(s=>`<button data-v="${s.id}">${s.name}<small>${hm(s.start)}–${hm(s.end)}</small></button>`).join('');
 $('#pModel').innerHTML=MODELS.map(m=>`<button data-v="${m.id}">${m.id}<small>${m.name}</small></button>`).join('');
 $('#defR').innerHTML=DEF.map((d,i)=>`<button data-i="${i}">${d}</button>`).join('');
 $('#downR').innerHTML=DOWN.map((d,i)=>`<button data-i="${i}">${d}</button>`).join('');
-function pickGroup(sel,key){$(sel).onclick=e=>{const b=e.target.closest('button');if(!b)return;op[key]=b.dataset.v;$(sel).querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('#start').disabled=!(op.line&&op.shift&&op.model)}}
+function setPick(sel,key,v){op[key]=v;$(sel).querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.v===v))}
+function syncStart(){$('#start').disabled=!(op.line&&op.shift&&op.model&&!vEmp($('#emp').value))}
+function autoModel(){
+  if(!op.line||!op.shift){$('#autoNote').textContent='เลือกไลน์ แล้วระบบจะเลือกกะตามเวลาและรุ่นที่ไลน์กำลังผลิตให้อัตโนมัติ';return}
+  const r=runs.find(x=>x.date===TODAY&&x.line===op.line&&x.shift===op.shift),p=r||[...runs].reverse().find(x=>x.line===op.line);
+  if(p)setPick('#pModel','model',p.model);
+  const S=curShift();
+  $('#autoNote').textContent=`เลือกให้อัตโนมัติ: กะ${S.name} ตามเวลาตอนนี้${p?` · รุ่น ${p.model} ${r?'ที่ไลน์นี้กำลังผลิตในกะนี้':'ที่ไลน์นี้ผลิตล่าสุด'}`:''} · ระบบจำรหัสพนักงานและไลน์ไว้ ครั้งหน้ากด "เริ่มบันทึก" ได้เลย`;
+}
+function prefill(){
+  const S=curShift();
+  $('#emp').value=op.emp||store.get('emp')||'EMP-1041';
+  const L=op.line||store.get('line');if(L&&LINES.some(l=>l.id===L))setPick('#pLine','line',L);
+  setPick('#pShift','shift',S.id);
+  $('#pShift').querySelectorAll('button').forEach(b=>{b.querySelector('em')?.remove();if(b.dataset.v===S.id)b.insertAdjacentHTML('beforeend','<em>กะปัจจุบัน</em>')});
+  autoModel();syncStart();
+}
+function pickGroup(sel,key){$(sel).onclick=e=>{const b=e.target.closest('button');if(!b)return;setPick(sel,key,b.dataset.v);if(key!=='model')autoModel();syncStart()}}
+$('#emp').oninput=()=>{const e=vEmp($('#emp').value);msg('#empMsg',e&&$('#emp').value.trim()?e:'');syncStart()};
 pickGroup('#pLine','line');pickGroup('#pShift','shift');pickGroup('#pModel','model');
-function choose(sel,key){$(sel).onclick=e=>{const b=e.target.closest('button');if(!b)return;op[key]=+b.dataset.i;$(sel).querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))}}
-choose('#defR','defR');choose('#downR','downR');
+function choose(sel,key,cb){$(sel).onclick=e=>{const b=e.target.closest('button');if(!b)return;op[key]=+b.dataset.i;$(sel).querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));cb&&cb()}}
+function renderSub(){const subs=SUB[DOWN[op.downR]];if(!subs.includes(op.downS))op.downS=null;$('#downS').innerHTML=subs.map(x=>`<button data-v="${esc(x)}" class="${x===op.downS?'on':''}">${esc(x)}</button>`).join('')}
+$('#downS').onclick=e=>{const b=e.target.closest('button');if(!b)return;op.downS=b.dataset.v;renderSub();msg('#downMsg','')};
+choose('#defR','defR');choose('#downR','downR',()=>{op.downS=null;renderSub()});
 
 $('#start').onclick=()=>{
+  const ee=vEmp($('#emp').value);if(ee)return msg('#empMsg',ee);
+  op.emp=$('#emp').value.trim().toUpperCase();store.set('emp',op.emp);store.set('line',op.line);
   let r=runs.find(x=>x.date===TODAY&&x.line===op.line&&x.shift===op.shift);
-  if(!r){r={date:TODAY,line:op.line,shift:op.shift,model:op.model,planned:PLANNED,target:targetOf(op.model),total:0,defects:[0,0,0,0],downs:[]};runs.push(r)}
+  if(!r){r={date:TODAY,line:op.line,shift:op.shift,model:op.model,planned:PLANNED,target:targetOf(op.model),total:0,defects:[0,0,0,0],downs:[],pm:0,live:true,updatedAt:Date.now()};runs.push(r)}
   op.run=r;op.log=[];
   const S=sh(op.shift);$('#dStart').value=hm(S.start+60);$('#dEnd').value=hm(S.start+75);
-  $('#defR button').classList.add('on');$('#downR button').classList.add('on');op.defR=0;op.downR=0;
+  $('#defR button').classList.add('on');$('#downR button').classList.add('on');op.defR=0;op.downR=0;op.downS=null;renderSub();
   $('#pick').hidden=true;$('#work').hidden=false;opRender();
 };
-$('#change').onclick=()=>{$('#pick').hidden=false;$('#work').hidden=true};
+$('#change').onclick=()=>{prefill();$('#pick').hidden=false;$('#work').hidden=true};
 document.querySelector('.seg').onclick=e=>{const p=e.target.dataset.p;if(!p)return;op.pane=p;document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));['out','def','down'].forEach(x=>$('#p-'+x).hidden=x!==p)};
 
 /* validation (pure) */
@@ -770,19 +940,22 @@ document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>step('#outQty',
 document.querySelectorAll('[data-dadd]').forEach(b=>b.onclick=()=>step('#defQty',+b.dataset.dadd));
 const now=()=>new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});
 
-$('#outSave').onclick=()=>{const e=vQty($('#outQty').value);if(e)return msg('#outMsg',e);const n=+$('#outQty').value;op.run.total+=n;op.run.added=(op.run.added||0)+n;op.log.push({t:'out',n,txt:`ผลิต +${fmt(n)} ชิ้น`,at:now()});msg('#outMsg',`บันทึก +${n} ชิ้นแล้ว`,1);opRender()};
+$('#outSave').onclick=()=>{const e=vQty($('#outQty').value);if(e)return msg('#outMsg',e);const n=+$('#outQty').value;op.run.total+=n;op.run.added=(op.run.added||0)+n;op.run.updatedAt=Date.now();op.log.push({t:'out',n,by:op.emp,txt:`ผลิต +${fmt(n)} ชิ้น`,at:now()});msg('#outMsg',`บันทึก +${n} ชิ้นแล้ว`,1);opRender()};
 $('#defSave').onclick=()=>{const e=vQty($('#defQty').value);if(e)return msg('#defMsg',e);const n=+$('#defQty').value;
   if(defSum(op.run)+n>op.run.total)return msg('#defMsg',`ของเสียรวม (${defSum(op.run)+n}) จะมากกว่ายอดผลิต (${op.run.total}) กรุณาบันทึกยอดผลิตก่อน`);
-  op.run.defects[op.defR]+=n;op.log.push({t:'def',n,i:op.defR,txt:`ของเสีย "${DEF[op.defR]}" ${n} ชิ้น`,at:now()});msg('#defMsg','บันทึกของเสียแล้ว',1);opRender()};
-$('#downSave').onclick=()=>{const S=sh(op.run.shift),a=toMin($('#dStart').value,S),b=toMin($('#dEnd').value,S);const e=vDown(a,b,S,op.run.downs);if(e)return msg('#downMsg',e);
-  const d={reason:DOWN[op.downR],start:a,end:b};op.run.downs.push(d);op.log.push({t:'down',d,txt:`หยุด "${d.reason}" ${hm(a)}–${hm(b)} (${b-a} นาที)`,at:now()});
+  op.run.defects[op.defR]+=n;op.run.updatedAt=Date.now();op.log.push({t:'def',n,i:op.defR,by:op.emp,txt:`ของเสีย "${DEF[op.defR]}" ${n} ชิ้น`,at:now()});msg('#defMsg','บันทึกของเสียแล้ว',1);opRender()};
+$('#downSave').onclick=()=>{const S=sh(op.run.shift),a=toMin($('#dStart').value,S),b=toMin($('#dEnd').value,S);const e=vDown(a,b,S,op.run.downs);if(e)return msg('#downMsg',e);if(!op.downS)return msg('#downMsg','กรุณาเลือกสาเหตุย่อย');
+  const d={reason:DOWN[op.downR],sub:op.downS,start:a,end:b,by:op.emp};op.run.downs.push(d);op.run.updatedAt=Date.now();op.log.push({t:'down',d,by:op.emp,txt:`หยุด "${d.reason} › ${d.sub}" ${hm(a)}–${hm(b)} (${b-a} นาที)`,at:now()});
   msg('#downMsg',`บันทึกแล้ว ${b-a} นาที`,1);$('#dStart').value=hm(Math.min(b+30,S.end-15));$('#dEnd').value=hm(Math.min(b+45,S.end));opRender()};
-$('#undo').onclick=()=>{const x=op.log.pop();if(!x)return;if(x.t==='out'){op.run.total-=x.n;op.run.added=(op.run.added||0)-x.n}if(x.t==='def')op.run.defects[x.i]-=x.n;if(x.t==='down')op.run.downs.splice(op.run.downs.indexOf(x.d),1);opRender()};
+let undoArm=0;const undoReset=()=>{undoArm=0;$('#undo').textContent='ยกเลิกรายการล่าสุด';$('#undo').classList.remove('arm')};
+$('#undo').onclick=()=>{const last=op.log[op.log.length-1];if(!last)return;
+  if(Date.now()-undoArm>4000){undoArm=Date.now();$('#undo').textContent=`แตะอีกครั้งเพื่อยืนยันลบ: ${last.txt}`;$('#undo').classList.add('arm');setTimeout(()=>{if(undoArm&&Date.now()-undoArm>=4000)undoReset()},4100);return}
+  undoReset();const x=op.log.pop();op.run.updatedAt=Date.now();if(x.t==='out'){op.run.total-=x.n;op.run.added=(op.run.added||0)-x.n}if(x.t==='def')op.run.defects[x.i]-=x.n;if(x.t==='down')op.run.downs.splice(op.run.downs.indexOf(x.d),1);opRender()};
 
 function opRender(){
   const r=op.run,a=agg([r]);
   $('#runbar').innerHTML=cardHTML(r,`${lname(r.line)} · กะ${sh(r.shift).name}`);
-  $('#log').innerHTML=op.log.length?[...op.log].reverse().map(x=>`<li><span><i class="dot ${x.t}"></i>${esc(x.txt)}</span><span>${x.at}</span></li>`).join(''):'<li><span class="note">ยังไม่มีรายการในกะนี้</span><span></span></li>';
+  $('#log').innerHTML=op.log.length?[...op.log].reverse().map(x=>`<li><span><i class="dot ${x.t}"></i>${esc(x.txt)}</span><span>${x.at} · ${esc(x.by||'')}</span></li>`).join(''):'<li><span class="note">ยังไม่มีรายการในกะนี้</span><span></span></li>';
   $('#undo').disabled=!op.log.length;
 }
 
@@ -797,12 +970,15 @@ const hms=x=>{x=Math.max(0,Math.floor(x));return[x/3600,x%3600/60,x%60].map(v=>S
 function secTick(){
   if(!$('#v-andon').hidden){const S=curShift(),m=nowMinF();$('#anClock').textContent=new Date().toLocaleTimeString('th-TH');
     $('#anElapsed').textContent=`ผ่านไป ${hms((m-S.start)*60)} · เหลือ ${hms((S.end-m)*60)}`;$('#anProg').style.width=((m-S.start)/(S.end-S.start)*100).toFixed(2)+'%';
-    document.querySelectorAll('[data-stop]').forEach(el=>el.textContent=hms((Date.now()-+el.dataset.stop)/1000))}
+}
+  document.querySelectorAll('[data-stop]').forEach(el=>el.textContent=hms((Date.now()-+el.dataset.stop)/1000));
+  document.querySelectorAll('[data-upd]').forEach(el=>el.textContent=ago(Date.now()-+el.dataset.upd));
   if(op.stopAt)$('#swTime').textContent=hms((Date.now()-op.stopAt)/1000);
 }
 $('#swBtn').onclick=()=>{
   const sw=document.querySelector('.sw');
-  if(!op.stopAt){op.stopAt=Date.now();op.run.openStop=op.stopAt;sw.classList.add('on');$('#swBtn').textContent='เครื่องกลับมาเดินแล้ว · บันทึก';msg('#downMsg','กำลังจับเวลา… เลือกสาเหตุได้ระหว่างนี้',1);secTick();return}
+  if(op.stopAt&&!op.downS){msg('#downMsg','เลือกสาเหตุย่อยก่อน แล้วกดปุ่มอีกครั้ง');return}
+  if(!op.stopAt){op.stopAt=Date.now();op.run.openStop=op.stopAt;sw.classList.add('on');$('#swBtn').textContent='เครื่องกลับมาเดินแล้ว · บันทึก';msg('#downMsg','กำลังจับเวลา… เลือกสาเหตุได้ระหว่างนี้',1);secTick();opRender();return}
   const S=sh(op.run.shift),t0=new Date(op.stopAt),t1=new Date(),secs=(t1-t0)/1000;
   let a=t0.getHours()*60+t0.getMinutes(),b=t1.getHours()*60+t1.getMinutes();if(S.end===1440&&b===0)b=1440;if(b<=a)b=a+1;
   op.stopAt=null;op.run.openStop=null;sw.classList.remove('on');$('#swBtn').textContent='เครื่องหยุด · เริ่มจับเวลา';$('#swTime').textContent='00:00:00';
@@ -810,9 +986,12 @@ $('#swBtn').onclick=()=>{
   if(op.log.length>n)msg('#downMsg',`บันทึกแล้ว เวลาหยุดจริง ${hms(secs)} (เก็บในระบบเป็น ${b-a} นาที)`,1);
 };
 setInterval(secTick,1000);
-setInterval(()=>{tick();if(!$('#v-andon').hidden)renderAndon();if(!$('#v-op').hidden&&op.run&&!$('#work').hidden)opRender()},5000);
+setInterval(()=>{tick();if(!$('#v-andon').hidden)renderAndon();if(!$('#v-dash').hidden)renderLive();if(!$('#v-op').hidden&&op.run&&!$('#work').hidden)opRender()},5000);
 window.addEventListener('hashchange',route);
-tick();secTick();route();
+$('#simOff').onclick=e=>{const L='L3',on=!OFF.has(L);if(on)OFF.add(L);else OFF.delete(L);
+  for(const r of runs)if(r.live&&r.line===L)r.updatedAt=Date.now()-(on?16*60000:0);
+  e.currentTarget.textContent=on?'จำลอง: ต่อไลน์ 3 กลับ':'จำลอง: ไลน์ 3 ขาดการเชื่อมต่อ 16 นาที';tick();renderAndon()};
+tick();secTick();renderSub();prefill();route();
 }
 </script>
 </body>
