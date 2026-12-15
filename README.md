@@ -60,6 +60,3 @@ Quality      = Good count / Total count
 
 React + TypeScript + Vite, Supabase (PostgreSQL, Auth, RLS, Realtime), Recharts, Vitest (แผน) · Demo ปัจจุบัน: HTML/CSS/JavaScript, html2canvas + jsPDF
 
-## หมายเหตุ
-
-พัฒนาโดยใช้ AI (Claude) ช่วยออกแบบและเขียนโค้ด ผู้พัฒนาทบทวนและทำความเข้าใจทุกส่วน
