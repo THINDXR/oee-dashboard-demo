@@ -222,6 +222,30 @@ td button{min-height:36px;padding:4px 14px;font-size:14px}
 #pick .step .msg{margin:4px 0 0}
 button{touch-action:manipulation}
 @media(pointer:coarse){.num button{min-width:64px;min-height:60px}.seg button{min-height:56px}}
+
+.scene{display:block;width:100%;height:auto;overflow:hidden}
+.scene text{font-size:11px;fill:var(--slate)}
+.an .scene-w{margin:-4px -4px 14px;border-radius:12px;background:linear-gradient(#f8fafc,#f1f4f8);padding:4px 6px 2px}
+.stale .scene-w{filter:grayscale(1);opacity:.6}
+.mc-stage{padding:clamp(14px,2vw,22px)}
+.mc-top{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.mc-top h3{font-size:20px;color:var(--ai);margin:0}
+.mc-top .kv{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--slate)}.mc-top .kv b{color:var(--ink);font-size:15px}
+#mcScene .scene{max-width:820px;margin:0 auto}
+#mcScene .scene text{font-size:9px}
+#mcScene{border-radius:14px;background:linear-gradient(#f8fafc,#eef2f7);padding:10px 12px 4px}
+.mcg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:14px}
+.mc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;border-top:4px solid #98a2b3;transition:box-shadow .2s}
+.mc.run{border-top-color:var(--good)}.mc.warn,.mc.wait{border-top-color:var(--down)}.mc.bad,.mc.down{border-top-color:var(--rej)}
+.mc.hl{box-shadow:0 0 0 3px #cfe0fb}
+.mc-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.mc-h b{font-size:16px;color:var(--ai)}.mc-h small{color:var(--slate);font-size:12px;width:100%}
+.mc-h .pill{margin-left:auto}
+.mc-v{margin:10px 0 2px;font-size:13px;color:var(--slate)}.mc-v b{font-size:28px;color:var(--ink);font-variant-numeric:tabular-nums;margin-right:4px}
+.mc svg.spark{height:56px;margin:4px 0 8px}
+.mc-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:12px;color:var(--slate);border-top:1px solid var(--line);padding-top:10px}.mc-k b{display:block;font-size:14px;color:var(--ink)}
+#mcLines button.on{background:var(--sora);color:#fff;border-color:var(--sora)}
+.mc-leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--slate);margin-top:10px}.mc-leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
+@media(max-width:600px){.tabs{overflow-x:auto;max-width:100%}.tabs a{padding:8px 11px;font-size:15px;white-space:nowrap}#mcScene{padding:6px 4px 2px}#mcScene .scene text{font-size:15px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -234,6 +258,7 @@ button{touch-action:manipulation}
   <nav class="tabs" aria-label="สลับมุมมอง">
     <a href="#dashboard" id="t-dash">หัวหน้างาน</a>
     <a href="#andon" id="t-an">Andon</a>
+    <a href="#machines" id="t-mc">เครื่องจักร</a>
     <a href="#operator" id="t-op">พนักงาน</a>
   </nav>
 </div></header>
@@ -347,6 +372,21 @@ button{touch-action:manipulation}
   <div class="andon" id="andon"></div>
   <div class="row" style="margin-top:14px"><button id="simOff">จำลอง: ไลน์ 3 ขาดการเชื่อมต่อ 16 นาที</button><span class="note" style="margin:0">ใช้ทดสอบว่าหน้าจอเตือนเมื่อไม่มีข้อมูลใหม่เกิน 15 นาที</span></div>
   <p class="note" style="margin-top:16px"><b style="color:var(--good)">ปกติ</b> OEE ≥ 85% และทันเป้า · <b style="color:#b7791f">เฝ้าระวัง</b> OEE 60–85% หรือผลิตได้ 80–95% ของเป้า · <b style="color:var(--rej)">ต้องดูแล</b> OEE ต่ำกว่า 60% หรือต่ำกว่า 80% ของเป้า · <b style="color:#475467">ข้อมูลไม่อัปเดต</b> ไม่มีข้อมูลใหม่เกิน 15 นาที · ระบบจริงใช้ Supabase Realtime</p>
+</div></section>
+
+<!-- ===== MACHINES ===== -->
+<section id="v-mc" class="band" hidden><div class="wrap">
+  <div class="an-hd">
+    <div><h2 style="margin:0">เครื่องจักร</h2><p class="note" style="margin:2px 0 0">สถานะเครื่องในกะปัจจุบัน อัปเดตทุก 5 วินาที · ค่าเซนเซอร์เป็นข้อมูลจำลอง</p></div>
+    <div class="row" id="mcLines"></div>
+  </div>
+  <div class="card sp mc-stage">
+    <div class="mc-top" id="mcHead"></div>
+    <div id="mcScene"></div>
+    <div class="mc-leg"><span><i style="background:var(--good)"></i>เดิน</span><span><i style="background:var(--down)"></i>เฝ้าระวัง / รอ</span><span><i style="background:var(--rej)"></i>หยุด / เกินสเปก</span><span><i style="background:#98a2b3"></i>ไม่มีสัญญาณ</span><span>กดที่เครื่องในภาพเพื่อดูรายละเอียด</span></div>
+  </div>
+  <div class="mcg" id="mcCards"></div>
+  <div class="row" style="margin-top:14px"><button id="simFault">จำลอง: เครื่องเติมน้ำยาเสีย</button><span class="note" style="margin:0" id="simNote">ลองดูว่าเครื่องที่เสียเป็นสีแดง ส่วนเครื่องอื่นในไลน์เปลี่ยนเป็น "รอ" และสายพานหยุด</span></div>
 </div></section>
 
 <!-- ===== OPERATOR ===== -->
@@ -506,14 +546,141 @@ function tick(){
     if(r.sim&&!r.openStop&&!OFF.has(r.line)){const nt=Math.floor(Math.max(0,r.planned-downMin(r))*60/ct(r.model)*r.perf)+(r.added||0);for(let k=r.total;k<nt;k++)if(R()<.02)r.defects[pickW([.4,.25,.25,.1])]++;if(nt>r.total){r.total=nt;r.updatedAt=Date.now()}}
   }
 }
+/* ---------- machines ---------- */
+const MACH=[
+  {id:'conv',name:'สายพานลำเลียง',st:'ลำเลียงตลอดไลน์',unit:'ม./นาที',tgt:4.2,tol:.4,dp:2,lbl:'ความเร็วสายพาน'},
+  {id:'asm',name:'สกรูไดรเวอร์ไฟฟ้า',st:'สถานีประกอบ',unit:'N·m',tgt:2.5,tol:.2,dp:2,lbl:'แรงบิดขันสกรู'},
+  {id:'fill',name:'เครื่องเติมน้ำยา',st:'สถานีเติมน้ำยา',unit:'กรัม',tgt:850,tol:10,dp:0,lbl:'ปริมาณน้ำยาต่อเครื่อง'},
+  {id:'leak',name:'เครื่องทดสอบรั่ว',st:'สถานีทดสอบรั่ว',unit:'MPa',tgt:4.15,tol:.1,dp:2,lbl:'ความดันทดสอบ'}];
+const MSUB={'สายพานลำเลียง':'conv','สกรูไดรเวอร์ไฟฟ้า':'asm','เครื่องเติมน้ำยา':'fill','เครื่องทดสอบรั่ว':'leak'};
+const MCOL={run:'#1fa35b',warn:'#f5a623',wait:'#f5a623',bad:'#e5483b',down:'#e5483b',unk:'#98a2b3',idle:'#98a2b3'};
+const gs=()=>(Math.random()+Math.random()+Math.random()-1.5)/.5;
+const SBIAS={'L2|asm':[2.635,.022]};
+const SENS={};
+function sense(line,m,r){
+  if(r&&r.openStop){const w=why(r);if(m.id==='conv'||MSUB[w.sub]===m.id)return m.id==='conv'?0:null}
+  if(r&&isStale(r))return null;
+  const b=SBIAS[line+'|'+m.id]||[m.tgt,m.tol*.17];return b[0]+gs()*b[1];
+}
+function sensTick(init){
+  const S=curShift();
+  for(const L of LINES){const r=runs.find(x=>x.date===TODAY&&x.line===L.id&&x.shift===S.id);SENS[L.id]=SENS[L.id]||{};
+    for(const m of MACH){const a=SENS[L.id][m.id]=SENS[L.id][m.id]||[];
+      if(init){for(let i=0;i<40;i++)a.push(sense(L.id,m,null))}
+      else if(!(r&&OFF.has(L.id))){a.push(sense(L.id,m,r));if(a.length>40)a.shift()}}}
+}
+const why=r=>r.openWhy||(typeof op!=='undefined'&&r===op.run?{reason:DOWN[op.downR],sub:op.downS}:{});
+function mState(line,r,m){
+  if(!r)return['idle','ยังไม่เริ่มกะ'];
+  if(isStale(r))return['unk','ไม่มีสัญญาณ'];
+  if(r.openStop){const w=why(r);return MSUB[w.sub]===m.id?['down','หยุด · '+(w.reason||'เครื่องเสีย')]:['wait',MSUB[w.sub]?'รอ · เครื่องอื่นหยุด':'รอ · '+(w.reason||'ไลน์หยุด')]}
+  const a=SENS[line]?.[m.id]||[],v=a[a.length-1];
+  if(v==null)return['run','เดิน'];
+  const d=Math.abs(v-m.tgt);return d>m.tol?['bad','ค่าเกินสเปก']:d>m.tol*.7?['warn','ใกล้ขอบสเปก']:['run','เดิน'];
+}
+/* animated line scene: phase per line advances only while the line runs */
+const PH={};let scN=0;
+const SX={asm:110,fill:200,leak:290};
+const ux=(i,p)=>-40+((i*74+p)%444);
+function sceneSVG(line,o){
+  const ph=(PH[line]||(PH[line]={p:Math.random()*400,v:o.state==='run'?o.speed:0})).p,id='scc'+(++scN),big=!!o.big,H=big?150:124;
+  const lampC=k=>o.state==='stale'?'#c4cad3':MCOL[o.mst?.[k]?.[0]]||'#1fa35b';
+  const tower=['r','a','g'].map((c,i)=>{const on=o.state==='stop'?c==='r':o.state==='stale'?false:o.lamp===c;return`<rect class="${on&&o.state==='stop'?'blink':''}" x="364" y="${12+i*14}" width="22" height="12" rx="3" fill="${on?{r:'#e5483b',a:'#f5a623',g:'#1fa35b'}[c]:'#e4e7ec'}"/>`}).join('');
+  const st=(k,inner,label)=>{const x=SX[k],ms=o.mst?.[k]?.[0],down=ms==='down'||ms==='bad';
+    return`<g class="stn" data-m="${k}" style="cursor:${big?'pointer':'default'}">${down?`<rect x="${x-34}" y="10" width="68" height="74" rx="8" fill="#e5483b" opacity=".1"/>`:''}
+    <rect x="${x-30}" y="16" width="4" height="68" fill="#cfd6df"/><rect x="${x+26}" y="16" width="4" height="68" fill="#cfd6df"/><rect x="${x-32}" y="12" width="64" height="8" rx="3" fill="#aeb8c5"/>
+    ${inner}<circle class="${down?'blink':''}" cx="${x}" cy="6" r="4.5" fill="${lampC(k)}" stroke="#fff" stroke-width="1.5"/>
+    ${big?`<text x="${x}" y="${H-8}" text-anchor="middle" style="fill:var(--ink);font-weight:700">${label}</text>`:''}</g>`};
+  const units=[...Array(6)].map((_,i)=>`<g class="u" data-i="${i}" transform="translate(${ux(i,ph)} 54)"><rect width="46" height="27" rx="6" fill="#fff" stroke="#c3ccd8"/><rect x="5" y="17" width="36" height="3" rx="1.5" fill="#dde3ea"/><rect x="5" y="21.5" width="36" height="2" rx="1" fill="#e8ecf1"/><circle cx="39" cy="7" r="2" fill="#2f6fdb"/></g>`).join('');
+  const rollers=[...Array(10)].map((_,i)=>{const cx=24+i*36;return`<g class="rl" data-cx="${cx}" transform="rotate(${ph*9.5%360} ${cx} 92)"><circle cx="${cx}" cy="92" r="6" fill="#717b88"/><line x1="${cx-5}" y1="92" x2="${cx+5}" y2="92" stroke="#c7ced8" stroke-width="1.5"/></g>`}).join('');
+  const a=Math.sin(ph/9)*22,dy=(Math.sin(ph/6)+1)*5;
+  return`<svg class="scene" viewBox="0 0 400 ${H}" data-line="${line}" data-state="${o.state}" data-speed="${o.speed}" role="img" aria-label="ภาพจำลองไลน์ ${o.state==='run'?'กำลังเดิน':o.state==='stop'?'หยุดอยู่':'ไม่มีสัญญาณ'}">
+  <defs><clipPath id="${id}"><rect x="8" y="0" width="344" height="${H}"/></clipPath></defs>
+  <rect x="0" y="108" width="356" height="${H-108}" fill="#e9edf2" opacity=".6"/>
+  ${[40,170,300].map(x=>`<rect x="${x}" y="98" width="6" height="14" fill="#9aa4b1"/>`).join('')}
+  ${st('asm',`<g class="arm" data-x="${SX.asm}" transform="rotate(${a} ${SX.asm} 22)"><circle cx="${SX.asm}" cy="22" r="5" fill="#1d2f4f"/><rect x="${SX.asm-3}" y="22" width="6" height="22" rx="3" fill="#2f6fdb"/><rect x="${SX.asm-7}" y="42" width="14" height="6" rx="2" fill="#1d2f4f"/></g>`,'ประกอบ')}
+  ${st('fill',`<rect x="${SX.fill-12}" y="20" width="24" height="12" rx="3" fill="#5b8def"/><g class="noz" transform="translate(0 ${dy})"><rect x="${SX.fill-3}" y="32" width="6" height="10" fill="#94a3b8"/><path d="M${SX.fill-5} 42h10l-3 6h-4z" fill="#1d2f4f"/></g>`,'เติมน้ำยา')}
+  ${st('leak',`<rect x="${SX.leak-14}" y="20" width="28" height="9" rx="3" fill="#1d2f4f"/><path class="beam" d="M${SX.leak-8} 29h16l10 24h-36z" fill="#2f6fdb" opacity=".3"/>`,'ทดสอบรั่ว')}
+  <g clip-path="url(#${id})">${units}</g>
+  <rect x="10" y="83" width="340" height="18" rx="9" fill="#2b3440"/>
+  <line class="belt" x1="20" x2="340" y1="85" y2="85" stroke="#56606d" stroke-width="2" stroke-dasharray="7 9" stroke-dashoffset="${-ph}"/>
+  ${rollers}
+  <circle class="${o.mst?.conv?.[0]==='down'?'blink':''}" cx="22" cy="114" r="4.5" fill="${lampC('conv')}" stroke="#fff" stroke-width="1.5"/>
+  <rect x="373" y="54" width="4" height="54" fill="#9aa4b1"/><rect x="362" y="8" width="26" height="48" rx="5" fill="#fff" stroke="#d5dbe3"/>${tower}<rect x="365" y="106" width="20" height="5" rx="2" fill="#9aa4b1"/>
+  ${big?`<text x="8" y="${H-8}" style="fill:var(--ink);font-weight:700">สายพาน</text>`:''}
+  ${big?'':o.state==='stop'?`<g><rect x="14" y="${big?118:106}" width="96" height="18" rx="9" fill="#e5483b"/><text x="62" y="${big?131:119}" text-anchor="middle" style="fill:#fff;font-weight:700">ไลน์หยุด</text></g>`:o.state==='stale'?`<g><rect x="14" y="${big?118:106}" width="104" height="18" rx="9" fill="#667085"/><text x="66" y="${big?131:119}" text-anchor="middle" style="fill:#fff;font-weight:700">ไม่มีสัญญาณ</text></g>`:''}
+  </svg>`;
+}
+function sceneOpts(r,lamp,big){
+  const g=agg([r]),state=r.openStop?'stop':isStale(r)?'stale':'run';
+  const L=r.line,mst={};for(const m of MACH)mst[m.id]=mState(L,r,m);
+  return{state,lamp,speed:+(42*(g.P||.6)).toFixed(1),mst,big};
+}
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let lastT=performance.now();
+function frame(t){
+  const dt=Math.min(.1,(t-lastT)/1000);lastT=t;const done=new Set(),blink=Date.now()%1000<550;
+  document.querySelectorAll('svg.scene').forEach(svg=>{
+    if(svg.closest('[hidden]'))return;
+    const L=svg.dataset.line,o=PH[L];if(!o)return;
+    if(!done.has(L)){done.add(L);const tg=svg.dataset.state==='run'&&!RM?+svg.dataset.speed:0;o.v+=(tg-o.v)*Math.min(1,dt*2.2);o.p+=o.v*dt}
+    const p=o.p;
+    svg.querySelectorAll('.u').forEach(u=>u.setAttribute('transform',`translate(${ux(+u.dataset.i,p)} 54)`));
+    svg.querySelectorAll('.rl').forEach(g=>g.setAttribute('transform',`rotate(${p*9.5%360} ${g.dataset.cx} 92)`));
+    const b=svg.querySelector('.belt');if(b)b.setAttribute('stroke-dashoffset',-p);
+    const a=svg.querySelector('.arm');if(a)a.setAttribute('transform',`rotate(${Math.sin(p/9)*22} ${a.dataset.x} 22)`);
+    const n=svg.querySelector('.noz');if(n)n.setAttribute('transform',`translate(0 ${(Math.sin(p/6)+1)*5})`);
+    const be=svg.querySelector('.beam');if(be)be.setAttribute('opacity',(.15+.45*Math.abs(Math.sin(p/5))).toFixed(2));
+    svg.querySelectorAll('.blink').forEach(e=>e.setAttribute('opacity',blink||RM?1:.25));
+  });
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+function spark(m,a){
+  const W=260,H=56,vals=a.filter(v=>v!=null),lo=Math.min(m.tgt-m.tol*1.6,...vals),hi=Math.max(m.tgt+m.tol*1.6,...vals);
+  const x=i=>i*W/39,y=v=>4+(1-(v-lo)/(hi-lo))*(H-8);
+  let d='',pen=false;a.forEach((v,i)=>{if(v==null){pen=false;return}d+=`${pen?'L':'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`;pen=true});
+  const last=[...a].reverse().find(v=>v!=null);
+  return`<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${m.lbl} ย้อนหลัง 40 ค่า">
+  <rect x="0" y="${y(m.tgt+m.tol)}" width="${W}" height="${y(m.tgt-m.tol)-y(m.tgt+m.tol)}" fill="#1fa35b" opacity=".08"/>
+  <line x1="0" x2="${W}" y1="${y(m.tgt)}" y2="${y(m.tgt)}" stroke="#1fa35b" stroke-dasharray="4 4" opacity=".6"/>
+  <path d="${d}" fill="none" stroke="var(--bar)" stroke-width="2" vector-effect="non-scaling-stroke"/>
+  ${last!=null?`<circle cx="${x(a.lastIndexOf(last))}" cy="${y(last)}" r="3" fill="var(--bar)"/>`:''}</svg>`;
+}
+let mcLine='L1';
+function renderMachines(){
+  const S=curShift(),r=runs.find(x=>x.date===TODAY&&x.line===mcLine&&x.shift===S.id);
+  $('#mcLines').innerHTML=LINES.map(L=>{const rr=runs.find(x=>x.date===TODAY&&x.line===L.id&&x.shift===S.id),bad=rr&&(rr.openStop||isStale(rr)||MACH.some(m=>['bad','down'].includes(mState(L.id,rr,m)[0])));
+    return`<button data-l="${L.id}" class="${L.id===mcLine?'on':''}">${L.name}${bad?' ⚠':''}</button>`}).join('');
+  if(!r){$('#mcHead').innerHTML=`<h3>${lname(mcLine)}</h3><span class="note">ยังไม่เริ่มกะ</span>`;$('#mcScene').innerHTML='';$('#mcCards').innerHTML='';return}
+  const g=agg([r]),cs=runStatus(r);
+  $('#mcHead').innerHTML=`<div><h3>${lname(mcLine)} · กะ${S.name}</h3><span class="note">รุ่น ${r.model} · ideal ${ct(r.model)} วินาที/ชิ้น</span></div>
+   <div class="kv"><span>สถานะไลน์<b><span class="pill ${cs[0]==='good'?'':cs[0]==='stale'?'grey':cs[0]}">${cs[1]}</span></b></span><span>OEE กะนี้<b>${r.total?pct(g.O):'–'}</b></span><span>รอบเวลาจริง<b>${r.total&&g.run?(g.run*60/r.total).toFixed(1):'–'} วินาที/ชิ้น</b></span><span>ผลิต<b>${fmt(r.total)} / ${fmt(r.target)}</b></span></div>`;
+  $('#mcScene').innerHTML=sceneSVG(mcLine,sceneOpts(r,lampOf(cs),true));
+  const todays=runs.filter(x=>x.date===TODAY&&x.line===mcLine);
+  $('#mcCards').innerHTML=MACH.map(m=>{
+    const [k,t]=mState(mcLine,r,m),a=SENS[mcLine][m.id],v=a[a.length-1];
+    const ev=todays.flatMap(x=>x.downs.filter(d=>MSUB[d.sub]===m.id));const evMin=ev.reduce((s,d)=>s+d.end-d.start,0);
+    const shiftDn=r.downs.filter(d=>MSUB[d.sub]===m.id).reduce((s,d)=>s+d.end-d.start,0)+(k==='down'?(Date.now()-r.openStop)/60000:0);
+    const up=r.planned?Math.max(0,1-shiftDn/r.planned):1,last=ev.sort((x,y)=>y.end-x.end)[0];
+    const pc=k==='run'?'':k==='unk'||k==='idle'?'grey':k==='warn'||k==='wait'?'warn':'bad';
+    return`<div class="mc ${k}" id="mc-${m.id}"><div class="mc-h"><b>${m.name}</b><span class="pill ${pc}">${esc(t)}</span><small>${m.st}</small></div>
+    <div class="mc-v"><b>${v==null?'–':v.toFixed(m.dp)}</b>${m.unit} · ${m.lbl}<br><span>สเปก ${(m.tgt-m.tol).toFixed(m.dp)}–${(m.tgt+m.tol).toFixed(m.dp)} ${m.unit}</span></div>
+    ${spark(m,a)}
+    <div class="mc-k"><div>เดินเครื่องกะนี้<b>${Math.round(up*100)}%</b></div><div>หยุดวันนี้<b>${ev.length?`${fmt(evMin)} นาที · ${ev.length} ครั้ง`:'ไม่มี'}</b></div><div>หยุดล่าสุด<b>${last?`${hm(last.start)}–${hm(last.end)}`:'–'}</b></div></div></div>`}).join('');
+  const rr=r;$('#simFault').disabled=!!(rr.openStop&&!rr.simFault);
+  $('#simFault').textContent=rr.simFault?`จำลอง: ซ่อมเสร็จ เครื่องกลับมาเดิน`:`จำลอง: เครื่องเติมน้ำยา${lname(mcLine)}เสีย`;
+}
+function runStatus(r){const a=agg([r]),pace=r.target?r.total/r.target:0;return r.openStop?['bad','หยุดอยู่']:isStale(r)?['stale','ข้อมูลไม่อัปเดต']:!r.total?['','เริ่มกะ']:a.O<.6||pace<.8?['bad','ต้องดูแล']:a.O<.85||pace<.95?['warn','เฝ้าระวัง']:['good','ปกติ']}
+const lampOf=st=>st[0]==='bad'?'r':st[0]==='warn'||st[0]===''?'a':'g';
 const zc=v=>v>=.85?'var(--good)':v>=.6?'var(--down)':'var(--rej)';
 function cardHTML(r,title){
   const a=agg([r]),pace=r.target?r.total/r.target:0,last=[...r.downs].sort((x,y)=>y.end-x.end)[0];
-  const stale=isStale(r),st=r.openStop?['bad','หยุดอยู่']:stale?['stale','ข้อมูลไม่อัปเดต']:!r.total?['','เริ่มกะ']:a.O<.6||pace<.8?['bad','ต้องดูแล']:a.O<.85||pace<.95?['warn','เฝ้าระวัง']:['good','ปกติ'];
+  const stale=isStale(r),st=runStatus(r),w=why(r);
   const bar=(k,v)=>`<div><span>${k}</span><span class="tr"><i style="width:${(v*100).toFixed(0)}%;background:${zc(v)}"></i></span><b>${Math.round(v*100)}%</b></div>`;
   return `<div class="an ${st[0]}"><div class="an-h">${title}<span>${st[1]}</span></div><div class="an-b">
+    <div class="scene-w">${sceneSVG(r.line,sceneOpts(r,lampOf(st),false))}</div>
     ${stale?`<p class="stalenow">ไม่มีข้อมูลใหม่ ${ago(Date.now()-r.updatedAt)} · ตรวจการเชื่อมต่อ หรือเครื่องอาจหยุดโดยไม่ได้บันทึก</p>`:''}
-    ${r.openStop?`<p class="stopnow" style="margin:0 0 12px">เครื่องหยุด · ${esc(DOWN[op.downR])}${op.downS?' › '+esc(op.downS):''} <b data-stop="${r.openStop}">${hms((Date.now()-r.openStop)/1000)}</b></p>`:''}
+    ${r.openStop?`<p class="stopnow" style="margin:0 0 12px">เครื่องหยุด · ${esc(w.reason||'')}${w.sub?' › '+esc(w.sub):''} <b data-stop="${r.openStop}">${hms((Date.now()-r.openStop)/1000)}</b></p>`:''}
     <div class="an-top"><div><div class="big-o" style="color:${!r.total?'var(--slate)':a.O>=.85?'var(--good)':a.O>=.6?'#c27c0e':'var(--rej)'}">${r.total?pct(a.O):'–'}</div><p class="note">OEE · รุ่น ${r.model}</p></div>
     <div class="apq">${bar('A',a.A)}${bar('P',a.P)}${bar('Q',a.Q)}</div></div>
     <div class="pb"><span>ผลิต ${fmt(r.total)} / ${fmt(r.target)} ชิ้น (${Math.round(pace*100)}% ของเป้า${r.live?'ถึงตอนนี้':''})</span><div class="tr"><i style="width:${Math.min(100,pace*100).toFixed(1)}%"></i></div></div>
@@ -788,7 +955,7 @@ function renderLive(){
     if(r.total&&(g.O<.6||pace<.8))bad.push(`<span class="pill bad">${L.name} OEE ${pct(g.O)} · ผลิต ${Math.round(pace*100)}% ของเป้าถึงตอนนี้</span>`);
     else if(r.total&&(g.O<.85||pace<.95))warn.push(L.name);
   }
-  $('#nowbar').innerHTML=`<span class="nb-t">กะ${S.name}ตอนนี้</span>${bad.join('')}${warn.length?`<span class="nb-w">เฝ้าระวัง: ${warn.join(', ')}</span>`:''}${!bad.length&&!warn.length?'<span class="pill">ทุกไลน์ปกติ</span>':''}<a href="#andon">เปิด Andon →</a>`;
+  $('#nowbar').innerHTML=`<span class="nb-t">กะ${S.name}ตอนนี้</span>${bad.join('')}${warn.length?`<span class="nb-w">เฝ้าระวัง: ${warn.join(', ')}</span>`:''}${!bad.length&&!warn.length?'<span class="pill">ทุกไลน์ปกติ</span>':''}<a href="#machines">เครื่องจักร →</a><a href="#andon" style="margin-left:12px">เปิด Andon →</a>`;
 }
 $('#act').onclick=e=>{const id=e.target.closest('[data-drill]')?.dataset.drill;if(!id)return;st.lines=new Set([id]);render();$('#detailH').scrollIntoView({behavior:'smooth',block:'start'})};
 $('#allLines').onclick=()=>{st.lines=new Set(LINES.map(l=>l.id));render()};
@@ -961,10 +1128,10 @@ function opRender(){
 
 /* ---------- routing ---------- */
 function route(){
-  const h=location.hash,v=h==='#operator'?'op':h==='#andon'?'andon':'dash';
-  $('#v-op').hidden=v!=='op';$('#v-dash').hidden=v!=='dash';$('#v-andon').hidden=v!=='andon';
-  [['#t-op','op'],['#t-dash','dash'],['#t-an','andon']].forEach(([id,k])=>{if(k===v)$(id).setAttribute('aria-current','page');else $(id).removeAttribute('aria-current')});
-  if(v==='dash')render();if(v==='andon')renderAndon();
+  const h=location.hash,v=h==='#operator'?'op':h==='#andon'?'andon':h==='#machines'?'mc':'dash';
+  $('#v-op').hidden=v!=='op';$('#v-dash').hidden=v!=='dash';$('#v-andon').hidden=v!=='andon';$('#v-mc').hidden=v!=='mc';
+  [['#t-op','op'],['#t-dash','dash'],['#t-an','andon'],['#t-mc','mc']].forEach(([id,k])=>{if(k===v)$(id).setAttribute('aria-current','page');else $(id).removeAttribute('aria-current')});
+  if(v==='dash')render();if(v==='andon')renderAndon();if(v==='mc')renderMachines();
 }
 const hms=x=>{x=Math.max(0,Math.floor(x));return[x/3600,x%3600/60,x%60].map(v=>String(Math.floor(v)).padStart(2,'0')).join(':')};
 function secTick(){
@@ -978,20 +1145,30 @@ function secTick(){
 $('#swBtn').onclick=()=>{
   const sw=document.querySelector('.sw');
   if(op.stopAt&&!op.downS){msg('#downMsg','เลือกสาเหตุย่อยก่อน แล้วกดปุ่มอีกครั้ง');return}
-  if(!op.stopAt){op.stopAt=Date.now();op.run.openStop=op.stopAt;sw.classList.add('on');$('#swBtn').textContent='เครื่องกลับมาเดินแล้ว · บันทึก';msg('#downMsg','กำลังจับเวลา… เลือกสาเหตุได้ระหว่างนี้',1);secTick();opRender();return}
+  if(!op.stopAt){op.stopAt=Date.now();op.run.openStop=op.stopAt;op.run.openWhy=null;sw.classList.add('on');$('#swBtn').textContent='เครื่องกลับมาเดินแล้ว · บันทึก';msg('#downMsg','กำลังจับเวลา… เลือกสาเหตุได้ระหว่างนี้',1);secTick();opRender();return}
   const S=sh(op.run.shift),t0=new Date(op.stopAt),t1=new Date(),secs=(t1-t0)/1000;
   let a=t0.getHours()*60+t0.getMinutes(),b=t1.getHours()*60+t1.getMinutes();if(S.end===1440&&b===0)b=1440;if(b<=a)b=a+1;
-  op.stopAt=null;op.run.openStop=null;sw.classList.remove('on');$('#swBtn').textContent='เครื่องหยุด · เริ่มจับเวลา';$('#swTime').textContent='00:00:00';
+  op.stopAt=null;op.run.openStop=null;op.run.openWhy=null;sw.classList.remove('on');$('#swBtn').textContent='เครื่องหยุด · เริ่มจับเวลา';$('#swTime').textContent='00:00:00';
   $('#dStart').value=hm(a);$('#dEnd').value=hm(b);const n=op.log.length;$('#downSave').click();
   if(op.log.length>n)msg('#downMsg',`บันทึกแล้ว เวลาหยุดจริง ${hms(secs)} (เก็บในระบบเป็น ${b-a} นาที)`,1);
 };
 setInterval(secTick,1000);
-setInterval(()=>{tick();if(!$('#v-andon').hidden)renderAndon();if(!$('#v-dash').hidden)renderLive();if(!$('#v-op').hidden&&op.run&&!$('#work').hidden)opRender()},5000);
+setInterval(()=>{tick();sensTick();if(!$('#v-mc').hidden)renderMachines();if(!$('#v-andon').hidden)renderAndon();if(!$('#v-dash').hidden)renderLive();if(!$('#v-op').hidden&&op.run&&!$('#work').hidden)opRender()},5000);
 window.addEventListener('hashchange',route);
 $('#simOff').onclick=e=>{const L='L3',on=!OFF.has(L);if(on)OFF.add(L);else OFF.delete(L);
   for(const r of runs)if(r.live&&r.line===L)r.updatedAt=Date.now()-(on?16*60000:0);
   e.currentTarget.textContent=on?'จำลอง: ต่อไลน์ 3 กลับ':'จำลอง: ไลน์ 3 ขาดการเชื่อมต่อ 16 นาที';tick();renderAndon()};
-tick();secTick();renderSub();prefill();route();
+tick();sensTick(true);
+$('#mcLines').onclick=e=>{const l=e.target.closest('[data-l]')?.dataset.l;if(!l)return;mcLine=l;renderMachines()};
+$('#mcScene').onclick=e=>{const k=e.target.closest('[data-m]')?.dataset.m;if(!k)return;const c=$('#mc-'+k);document.querySelectorAll('.mc.hl').forEach(x=>x.classList.remove('hl'));c.classList.add('hl');c.scrollIntoView({behavior:'smooth',block:'nearest'});setTimeout(()=>c.classList.remove('hl'),2000)};
+$('#simFault').onclick=()=>{
+  const S=curShift(),r=runs.find(x=>x.date===TODAY&&x.line===mcLine&&x.shift===S.id);if(!r)return;
+  if(!r.openStop){r.openStop=Date.now();r.openWhy={reason:'เครื่องเสีย',sub:'เครื่องเติมน้ำยา'};r.simFault=true}
+  else if(r.simFault){const t0=new Date(r.openStop),t1=new Date();let a=t0.getHours()*60+t0.getMinutes(),b=t1.getHours()*60+t1.getMinutes();if(S.end===1440&&b===0)b=1440;if(b<=a)b=a+1;
+    if(!r.downs.some(d=>a<d.end&&b>d.start))r.downs.push({reason:'เครื่องเสีย',sub:'เครื่องเติมน้ำยา',start:a,end:b,by:'PLC (จำลอง)'});
+    r.openStop=null;r.openWhy=null;r.simFault=false;r.updatedAt=Date.now()}
+  sensTick();renderMachines()};
+secTick();renderSub();prefill();route();
 }
 </script>
 </body>
